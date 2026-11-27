@@ -1,0 +1,30 @@
+Toolstack:
+ * PHP - The language (focus on server-side)
+ * Symfony - PHP web toolset
+ * Doctrine - PHP data layer
+ * MariaDB - Data storage
+
+Requirements:
+ * Must support multiple clients.
+ * Must treat the host as a participant, though possibly as optional participant.
+ * Must show results of estimation to all clients at once.
+ * Must show options to estimate software development backlog items (order of 1h to 1 week).
+ * Must provide for discussion after estimation, which means manual progression to next backlog item.
+ * Must support real-time updates to all clients.
+ * Must look visually appealing for tool adoption.
+ * Must separate sessions such that accidentally receiving information on another session or accidentally disturbing another session becomes impossible.
+ * Should be able to link estimations to backlog items.
+ * Should show an end result after the session of the estimations made on each backlog item.
+ * Should show a timer during estimation to enforce fast choices and quick progression.
+ * Should support icons for joined clients, as a way to make the tool more fun.
+ * Could support the host to make a consensus estimation selection so the results of the estimation cannot be interpreted differently later.
+ * Could support themes for estimation options in a few styles for more fun.
+
+Options:
+ <15m, <1h, <2h, <4h, <1d, <2d, <1w, <2w, <1m
+   XS,        S,        M,        L,       XL
+
+Screens:
+ * Join/Host - Should be 1 screen that allows both, requires providing a name.
+ * Session - Should have 3 vertical bars, middle one being bigger. The left bar shows joined clients, the middle bar shows available options or chosen options, the right bar shows backlog items and progression.
+ * Results - Should have 1 content block without scrollbar that shows in horizontal rows each backlog item along with what every client estimated, and what the consensus estimation was.
