@@ -283,6 +283,9 @@
             "./templates/base.html.twig"
         ]
     },
+    "symfony/ux-toolkit": {
+        "version": "v3.8.0"
+    },
     "symfony/ux-turbo": {
         "version": "3.8",
         "recipe": {

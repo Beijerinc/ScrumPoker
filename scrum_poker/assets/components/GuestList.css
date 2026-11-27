@@ -1,0 +1,41 @@
+.guest-list {
+	display: flex;
+	border: 1px solid #484848;
+	border-radius: 8px;
+	margin-top: 16px;
+	margin-bottom: 16px;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.guest-list-item {
+	display: flex;
+}
+
+.guest-list-item:hover {
+	background: #e5e5e5;
+}
+
+.guest-crown {
+	display: inline-flex;
+    flex: 0 0 24px;
+    flex-shrink: 0;
+    text-align: center;
+	margin-left: 5px;
+	margin-right: 5px;
+}
+
+.guest-name {
+	display: inline-flex;
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.guest-icon {
+	display: inline-flex;
+    flex: 0 0 24px;
+    flex-shrink: 0;
+    text-align: center;
+	margin-left: 5px;
+	margin-right: 5px;
+}

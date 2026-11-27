@@ -1,3 +1,21 @@
-<div>
-	{{ type }}
+<div class="guest-list">
+	<ul class="guest-list-box">
+		{% for guest in computed.getGuests() %}
+			<li class="guest-list-item">
+                <span class="guest-crown">
+                    {{ guest.isHost ? '👑' : '' }}
+                </span>
+
+                <span class="guest-name">
+                    {{ guest.name }}
+                </span>
+
+                <span class="guest-icon">
+                    {{ guest.icon }}
+                </span>
+			</li>
+		{% else %}
+			<li>No one is in the room. Wait, how are you seeing this?</li>
+		{% endfor %}
+	</ul>
 </div>

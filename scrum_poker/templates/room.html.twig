@@ -1,6 +1,10 @@
 {% extends 'layout.html.twig' %}
 
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('components/GuestList.css') }}" />
+{% endblock %}
+
 {% block page_content %}
     {# The main screen showing joined guests, current estimation state of the round, and further planned rounds.composer require --dev symfony/debug-bundle #}
-    <twig:GuestList />
+    <twig:GuestList roomCode="TestRoom" />
 {% endblock %}

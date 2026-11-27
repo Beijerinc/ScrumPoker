@@ -10,9 +10,10 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Serializer\SerializerInterface;
 
+#[Route('/api/test')]
 class TestController extends AbstractController
 {
-	#[Route('/test/create', name: 'create-test-data')]
+	#[Route('/create', name: 'create-test-data')]
 	public function createTestData(EntityManagerInterface $entityManager): Response
 	{
 		$now = new \DateTime();
@@ -83,7 +84,7 @@ class TestController extends AbstractController
 		return new Response('Created test data.');
 	}
 
-	#[Route('/test/read', name: 'read-test-data')]
+	#[Route('/read', name: 'read-test-data')]
 	public function readTestData(EntityManagerInterface $entityManager, SerializerInterface $serializer): Response
 	{
 		$rooms = $entityManager->getRepository(Room::class)->findAll();
