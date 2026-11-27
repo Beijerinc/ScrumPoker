@@ -21,7 +21,7 @@ class Guest
     #[ORM\Column(length: 100)]
     private ?string $name = null;
 
-    #[ORM\Column(length: 8, nullable: true)]
+    #[ORM\Column(length: 32, nullable: true, options: ['charset' => 'utf8mb4', 'collation' => 'utf8mb4_unicode_ci'])]
     private ?string $icon = null;
 
     #[ORM\Column]

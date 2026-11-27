@@ -8,6 +8,10 @@ framework:
     #esi: true
     #fragments: true
 
+    serializer:
+        default_context:
+            json_encode_options: 256 # JSON_UNESCAPED_UNICODE
+
 when@test:
     framework:
         test: true

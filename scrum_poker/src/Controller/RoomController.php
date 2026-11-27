@@ -8,6 +8,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Serializer\SerializerInterface;
 
 class RoomController extends AbstractController
 {
@@ -15,7 +16,7 @@ class RoomController extends AbstractController
     public function createTestData(EntityManagerInterface $entityManager): Response
     {
         $now = new \DateTime();
-        $roomCode = 'Test Room';
+        $roomCode = 'TestRoom';
 
         $room = new Room();
         $room->setCode($roomCode);
@@ -83,12 +84,18 @@ class RoomController extends AbstractController
     }
 
     #[Route('/test/read', name: 'read-test-data')]
-    public function readTestData(EntityManagerInterface $entityManager): Response
+    public function readTestData(EntityManagerInterface $entityManager, SerializerInterface $serializer): Response
     {
-        $rooms = $entityManager->room->findAll();
-        $guests = $entityManager->guest->findAll();
-        $rounds = $entityManager->round->findAll();
+        $rooms = $entityManager->getRepository(Room::class)->findAll();
+        $guests = $entityManager->getRepository(Guest::class)->findAll();
+        $rounds = $entityManager->getRepository(Round::class)->findAll();
 
-        return new Response('Read test data. But what\'s the point if it\'s not being output to the screen...');
+        return new Response('Read test data. But what\'s the point if it\'s not being output to the screen...'.PHP_EOL.
+                $serializer->serialize($rooms, 'json').PHP_EOL.
+                $serializer->serialize($guests, 'json').PHP_EOL.
+                $serializer->serialize($rounds, 'json'),
+            Response::HTTP_OK,
+            ['Content-Type' => 'text/plain; charset=UTF-8']
+        );
     }
 }
