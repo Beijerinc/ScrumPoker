@@ -1,0 +1,31 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Symfony: Start server",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "symfony server:start --open",
+            "cwd": "${workspaceFolder}/scrum_poker"
+        },
+        {
+            "name": "Listen for Xdebug",
+            "type": "php",
+            "request": "launch",
+            "port": 9003
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Symfony: Debug",
+            "configurations": [
+                "Symfony: Start server",
+                "Listen for Xdebug"
+            ],
+            "stopAll": true
+        }
+    ]
+}
