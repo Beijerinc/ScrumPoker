@@ -1,0 +1,1 @@
+docker exec -it scrumpoker-db mariadb -u root -pYOUR_ROOT_PASSWORD
