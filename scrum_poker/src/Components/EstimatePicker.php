@@ -3,14 +3,29 @@
 namespace App\Components;
 
 use App\Repository\RoundRepository;
-use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
+use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
+use Symfony\UX\LiveComponent\Attribute\LiveProp;
+use Symfony\UX\LiveComponent\DefaultActionTrait;
+use Symfony\UX\TwigComponent\Attribute\FromMethod;
 
-#[AsTwigComponent()]
+#[AsLiveComponent(template: new FromMethod('getTemplate'))]
 class EstimatePicker
 {
-	public string $roomCode;
+    use DefaultActionTrait;
+
+    #[LiveProp(writable: true)]
+	public string $theme = 'theme-1';
 
 	public function __construct(private RoundRepository $roundRepository)
 	{
 	}
+
+    public function getTemplate(): string
+    {
+		switch ($this->theme) {
+			case 'theme-1':
+			default:
+				return 'EstimatePicker-theme-1.html.twig';
+		}
+    }
 }

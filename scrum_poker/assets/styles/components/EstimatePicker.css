@@ -1,0 +1,47 @@
+.estimate-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.estimate-card {
+}
+
+.estimate-body {
+    display: flex;
+    justify-content: center;
+    display: grid;
+}
+
+.estimate-body p {
+	margin: 0px;
+}
+
+.estimate-corner-icon {
+	display: flex;
+	font-size: 2rem;
+    grid-area: 1 / 1;
+}
+
+.estimate-corner-icon.right {
+    transform: rotate(180deg);
+}
+
+.estimate-main-icon {
+	font-size: 10rem;
+	overflow: hidden;
+    white-space: nowrap;
+    grid-area: 1 / 1;
+}
+
+.estimate-main-icon.left {
+    clip-path: inset(0 50% 0 0);
+}
+
+.estimate-main-icon.right {
+    clip-path: inset(0 50% 0 0);
+    direction: rtl;
+    /* transform: scaleY(-1); */
+    transform: rotate(180deg);
+}
