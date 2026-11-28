@@ -13,8 +13,13 @@ use Symfony\Component\Serializer\SerializerInterface;
 #[Route('/api/test')]
 class TestController extends AbstractController
 {
+    public function __construct(
+		private SerializerInterface $serializer,
+        private EntityManagerInterface $entityManager
+    ) {}
+
 	#[Route('/create', name: 'create-test-data')]
-	public function createTestData(EntityManagerInterface $entityManager): Response
+	public function createTestData(): Response
 	{
 		$now = new \DateTime();
 		$roomCode = 'TestRoom';
@@ -67,34 +72,34 @@ class TestController extends AbstractController
 			['value'=> 'A']
 		]);
 
-		$entityManager->persist($room);
+		$this->entityManager->persist($room);
 
-		$entityManager->persist($guest1);
-		$entityManager->persist($guest2);
-		$entityManager->persist($guest3);
+		$this->entityManager->persist($guest1);
+		$this->entityManager->persist($guest2);
+		$this->entityManager->persist($guest3);
 
-		$entityManager->persist($round1);
-		$entityManager->persist($round2);
-		$entityManager->persist($round3);
-		$entityManager->persist($round4);
-		$entityManager->persist($round5);
+		$this->entityManager->persist($round1);
+		$this->entityManager->persist($round2);
+		$this->entityManager->persist($round3);
+		$this->entityManager->persist($round4);
+		$this->entityManager->persist($round5);
 
-		$entityManager->flush();
+		$this->entityManager->flush();
 
 		return new Response('Created test data.');
 	}
 
 	#[Route('/read', name: 'read-test-data')]
-	public function readTestData(EntityManagerInterface $entityManager, SerializerInterface $serializer): Response
+	public function readTestData(): Response
 	{
-		$rooms = $entityManager->getRepository(Room::class)->findAll();
-		$guests = $entityManager->getRepository(Guest::class)->findAll();
-		$rounds = $entityManager->getRepository(Round::class)->findAll();
+		$rooms = $this->entityManager->getRepository(Room::class)->findAll();
+		$guests = $this->entityManager->getRepository(Guest::class)->findAll();
+		$rounds = $this->entityManager->getRepository(Round::class)->findAll();
 
 		return new Response('Read test data. But what\'s the point if it\'s not being output to the screen...'.PHP_EOL.
-				$serializer->serialize($rooms, 'json').PHP_EOL.
-				$serializer->serialize($guests, 'json').PHP_EOL.
-				$serializer->serialize($rounds, 'json'),
+				$this->serializer->serialize($rooms, 'json').PHP_EOL.
+				$this->serializer->serialize($guests, 'json').PHP_EOL.
+				$this->serializer->serialize($rounds, 'json'),
 			Response::HTTP_OK,
 			['Content-Type' => 'text/plain; charset=UTF-8']
 		);

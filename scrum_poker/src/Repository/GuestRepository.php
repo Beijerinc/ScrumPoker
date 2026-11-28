@@ -16,10 +16,67 @@ class GuestRepository extends ServiceEntityRepository
 	public function findGuestsOfRoom(string $roomCode): array
 	{
 		return $this->createQueryBuilder('x')->
-			andWhere('x.roomCode = :val')->
-			setParameter('val', $roomCode)->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
 			orderBy('x.id', 'ASC')->
 			getQuery()->
 			getResult();
+	}
+
+	public function existsAndActive(string $roomCode, string $username): bool
+	{
+		$result = $this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.username = :username')->
+			setParameter('username', $username)->
+			andWhere('x.active_on >= :active_on')->
+			setParameter('active_on', new \DateTime('-1 minute'))->
+			select('x.id')->
+    		setMaxResults(1)->
+			getQuery()->
+			getOneOrNullResult();
+
+		return $result !== null;
+	}
+
+	public function createHost(string $roomCode, string $username, string $userIcon): Guest
+	{
+		$now = new \DateTime();
+		$guest = new Guest();
+		$guest->setRoomCode($roomCode);
+		$guest->setName($username);
+		$guest->setIcon($userIcon);
+		$guest->setIsHost(true);
+		$guest->setActiveOn($now);
+
+		return $guest;
+	}
+
+	public function createGuest(string $roomCode, string $username, string $userIcon): Guest
+	{
+		$now = new \DateTime();
+		$guest = new Guest();
+		$guest->setRoomCode($roomCode);
+		$guest->setName($username);
+		$guest->setIcon($userIcon);
+		$guest->setIsHost(false);
+		$guest->setActiveOn($now);
+
+		return $guest;
+	}
+
+	public function markGuestAsActive(string $roomCode, string $username)
+	{
+    	$this->createQueryBuilder('x')->
+        	update()->
+        	set('x.active_on', ':active_on')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.username = :username')->
+			setParameter('username', $username)->
+			setParameter('active_on', new \DateTime())->
+			getQuery()->
+			execute();
 	}
 }

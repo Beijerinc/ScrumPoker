@@ -30,4 +30,6 @@ return [
     'bootstrap' => ['version' => '5.3.9'],
     'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.9', 'type' => 'css'],
     '@popperjs/core' => ['version' => '2.11.8'],
+    '@symfony/ux-live-component' => ['path' => './vendor/symfony/ux-live-component/assets/dist/live_controller.js'],
+    'sortablejs' => ['version' => '1.15.7'],
 ];

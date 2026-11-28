@@ -7,14 +7,18 @@
 
 {# The lobby where a new guest can join an existing room or create a new room. #}
 {% block page_content %}
-	<div class="layout-lobby">
+	<div class="layout-lobby" data-controller="lobby">
 		<label for="guest-name" class="gr-1 gc-1">Name:</label>
-		<input id="guest-name" type="text" class="gr-1 gc-2" />
+		<input id="guest-name" type="text" class="gr-1 gc-2" data-lobby-target="guestName" />
 
 		<label for="room-code" class="gr-2 gc-1">Room Code:</label>
-		<input id="room-code" type="text" class="gr-2 gc-2" />
-		<twig:Button id="join-room" class="btn btn-primary" type="button" class="gr-2 gc-3">Join Room</twig:Button>
+		<input id="room-code" type="text" class="gr-2 gc-2" data-lobby-target="roomCode" />
+		<twig:Button id="join-room" class="btn btn-primary gr-2 gc-3" type="button" data-action="lobby#joinRoom">
+			Join Room
+		</twig:Button>
 
-		<twig:Button id="create-room" class="btn btn-secondary" color="secondary" type="button" class="gr-3 gc-2">Create Room</twig:Button>
+		<twig:Button id="create-room" class="btn btn-secondary gr-3 gc-2" color="secondary" type="button" data-action="lobby#createRoom">
+			Create Room
+		</twig:Button>
 	</div>
 {% endblock %}

@@ -6,9 +6,6 @@ use App\Entity\Room;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
-/**
- * @extends ServiceEntityRepository<Room>
- */
 class RoomRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
@@ -16,28 +13,37 @@ class RoomRepository extends ServiceEntityRepository
         parent::__construct($registry, Room::class);
     }
 
-//    /**
-//     * @return Room[] Returns an array of Room objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('r')
-//            ->andWhere('r.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('r.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+	public function exists(string $roomCode): bool
+	{
+		return $this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :val')->
+			setParameter('val', $roomCode)->
+			orderBy('x.id', 'ASC')->
+			setMaxResults(1)->
+			getQuery()->
+			getOneOrNullResult() != null;
+	}
 
-//    public function findOneBySomeField($value): ?Room
-//    {
-//        return $this->createQueryBuilder('r')
-//            ->andWhere('r.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+	public function createRoom(string $roomCode): Room
+	{
+		$now = new \DateTime();
+		$room = new Room();
+		$room->setCode($roomCode);
+		$room->setCreatedOn($now);
+		$room->setAccessedOn($now);
+
+		return $room;
+	}
+
+	public function markRoomAsActive(string $roomCode)
+	{
+    	$this->createQueryBuilder('x')->
+        	update()->
+        	set('x.accessed_on', ':accessed_on')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			setParameter('accessed_on', new \DateTime())->
+			getQuery()->
+			execute();
+	}
 }
