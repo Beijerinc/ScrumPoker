@@ -1,33 +1,33 @@
 import './stimulus_bootstrap.js';
 import './styles/app.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap';
+import { Toast } from 'bootstrap';
 
-function getUsername() {
+export function getUsername() {
 	return sessionStorage.getItem('username');
 }
 
-function setUsername(username) {
+export function setUsername(username) {
 	sessionStorage.setItem('username', username);
 }
 
-function getUserIcon() {
+export function getUserIcon() {
 	return sessionStorage.getItem('userIcon');
 }
 
-function setUserIcon(userIcon) {
+export function setUserIcon(userIcon) {
 	sessionStorage.setItem('userIcon', userIcon);
 }
 
-function getRoomCode() {
+export function getRoomCode() {
 	return sessionStorage.getItem('roomCode');
 }
 
-function setRoomCode(roomCode) {
+export function setRoomCode(roomCode) {
 	sessionStorage.setItem('roomCode', roomCode);
 }
 
-function clearStorage() {
+export function clearStorage() {
 	sessionStorage.removeItem('username');
 	sessionStorage.removeItem('userIcon');
 	sessionStorage.removeItem('roomCode');
@@ -40,10 +40,11 @@ function showToast(title, message, type) {
 	element.querySelector('.toast-header strong').textContent = title;
 	element.querySelector('.toast-body').textContent = message;
 	element.classList.add(`text-bg-${type}`);
+	element.classList.remove('show');
 
 	container.appendChild(element);
 
-	const toast = new Toast(element, { autohide: true, delay: 5000, });
+	const toast = new Toast(element, { autohide: true, delay: 4000, });
 
 	element.addEventListener('hidden.bs.toast', () => {
 		toast.dispose();
@@ -53,4 +54,10 @@ function showToast(title, message, type) {
 	toast.show();
 }
 
-showToast("My title", "My message", "success");
+export function showWarning(title, message) {
+	showToast(title, message, "warning");
+}
+
+export function showError(title, message) {
+	showToast(title, message, "danger");
+}

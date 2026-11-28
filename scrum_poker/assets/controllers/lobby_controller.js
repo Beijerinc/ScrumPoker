@@ -1,4 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
+import { getUsername, setUsername, getUserIcon, setUserIcon, setRoomCode, showWarning, showError } from '../app.js';
 
 export default class extends Controller {
     static targets = ['guestName', 'roomCode'];
@@ -12,14 +13,20 @@ export default class extends Controller {
         const userIcon = getUserIcon();
         const roomCode = this.roomCodeTarget.value.trim();
 
-        if (!username || !roomCode) {
-			// TODO: Show fancy Bootstrap warning popup.
-            return;
-        }
+		if (!username) {
+			showWarning("Invalid", "Please fill in a name.");
+			return;
+		}
+
+		if (!roomCode) {
+			showWarning("Invalid", "Please fill in a room to join.");
+			return;
+		}
 
 		const validationResult = await this.post(`/api/lobby/validate-join`, { username: username, userIcon: userIcon, roomCode: roomCode, });
 
 		if (!validationResult.isValid) {
+			showWarning("Cannot Join Room", validationResult.errorMessage);
 			return;
 		}
 
@@ -35,14 +42,15 @@ export default class extends Controller {
         const userIcon = getUserIcon();
         const roomCode = this.roomCodeTarget.value.trim();
 
-        if (!username || !roomCode) {
-			// TODO: Show fancy Bootstrap warning popup.
-            return;
-        }
+		if (!username) {
+			showWarning("Invalid", "Please fill in a name.");
+			return;
+		}
 
 		const validationResult = await this.post(`/api/lobby/validate-create`, { username: username, userIcon: userIcon, roomCode: roomCode, });
 
 		if (!validationResult.isValid) {
+			showWarning("Cannot Create Room", validationResult.errorMessage);
 			return;
 		}
 
@@ -58,14 +66,14 @@ export default class extends Controller {
 			const response = await fetch(uri, body);
 			const result = await response.json();
 
-			if (!response.ok || !result.isValid) {
-				// TODO: Show fancy Bootstrap warning popup.
+			if (!response.ok) {
+				showError("Error", error.message);
 				return;
 			}
 
 			return result;
 		} catch (error) {
-			// TODO: Show fancy Bootstrap error popup.
+			showError("Unexpected Error", error.message);
 		}
 	}
 }
