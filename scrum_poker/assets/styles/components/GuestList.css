@@ -1,15 +1,19 @@
 .guest-list {
 	display: flex;
-	border: 1px solid #484848;
-	border-radius: 8px;
-	margin-top: 16px;
-	margin-bottom: 16px;
-    padding-left: 16px;
-    padding-right: 16px;
+}
+
+.guest-list-box {
+	width: 100%;
+	padding: 0px;
+	margin: 0px;
 }
 
 .guest-list-item {
 	display: flex;
+	padding-top: 4px;
+	padding-bottom: 4px;
+    padding-left: 16px;
+    padding-right: 16px;
 }
 
 .guest-list-item:hover {

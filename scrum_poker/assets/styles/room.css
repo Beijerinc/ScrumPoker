@@ -1,0 +1,77 @@
+.layout-room {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+}
+
+.layout-guests {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	min-width: 200px;
+}
+
+.layout-guests-header {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.card-body.layout-guests-body {
+	padding: 0px;
+}
+
+.layout-estimation-info {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	padding: 8px;
+}
+
+.layout-timer {
+	display: flex;
+    align-items: center;
+}
+
+.layout-estimation {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	margin: 0px 16px 0px 16px;
+}
+
+.layout-estimation-body {
+	min-width: 400px;
+	min-height: 400px;
+	padding: 16px;
+}
+
+.layout-estimation-footer {
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-end;
+}
+
+.layout-rounds {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	min-width: 200px;
+}
+
+.layout-rounds-header {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.card-body.layout-rounds-body {
+	padding: 0px;
+}
+
+.layout-rounds-footer {
+	display: flex;
+	justify-content: flex-end;
+}

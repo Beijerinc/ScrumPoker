@@ -1,0 +1,17 @@
+<div class="round-list">
+	<ul class="round-list-box">
+		{% for round in computed.getRounds() %}
+			<li class="round-list-item">
+                <span class="round-content">
+                    {% if round.name != null %}
+						{{ round.name }}
+					{% else %}
+						Round {{ round.nr }}
+                    {% endif %}
+                </span>
+			</li>
+		{% else %}
+			<li>No rounds have been defined yet. You can start anyway, or add backlog items for reference.</li>
+		{% endfor %}
+	</ul>
+</div>

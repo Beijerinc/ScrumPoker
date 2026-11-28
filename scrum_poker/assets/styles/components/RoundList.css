@@ -1,0 +1,27 @@
+.round-list {
+	display: flex;
+}
+
+.round-list-box {
+	width: 100%;
+	padding: 0px;
+	margin: 0px;
+}
+
+.round-list-item {
+	display: flex;
+	padding-top: 4px;
+	padding-bottom: 4px;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.round-list-item:hover {
+	background: #e5e5e5;
+}
+
+.round-content {
+	display: inline-flex;
+    flex: 1 1 0;
+    min-width: 0;
+}
