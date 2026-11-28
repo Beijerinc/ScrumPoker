@@ -10,53 +10,53 @@
 
 {# The main screen showing joined guests, current estimation state of the round, and further planned rounds.composer require --dev symfony/debug-bundle #}
 {% block page_content %}
-<div class="layout-room">
-	<div class="layout-guests">
-		<twig:Card>
-			<twig:Card:Header class="layout-guests-header">
-				<span>Guests</span>
-			</twig:Card:Header>
-			<twig:Card:Body class="layout-guests-body">
-				<twig:GuestList roomCode="TestRoom" />
-			</twig:Card:Body>
-		</twig:Card>
-	</div>
-
-	<div class="layout-estimation">
-		<div class="layout-estimation-info">
-			<p>
-				In SCRUM Poker, each participant selects a card representing their estimate for the task at hand. Once everyone has made their selection, the cards are revealed simultaneously to facilitate discussion and consensus on the estimated effort required.
-			</p>
-
-			<div class="layout-timer">
-				<twig:Timer />
-			</div>
+	<div class="layout-room">
+		<div class="layout-guests">
+			<twig:Card>
+				<twig:Card:Header class="layout-guests-header">
+					<span>Guests</span>
+				</twig:Card:Header>
+				<twig:Card:Body class="layout-guests-body">
+					<twig:GuestList roomCode="{{ roomCode }}" />
+				</twig:Card:Body>
+			</twig:Card>
 		</div>
 
-		<twig:Card>
-			<twig:Card:Body class="layout-estimation-body">
-				<twig:EstimatePicker theme="theme-1" />
-			</twig:Card:Body>
-			<twig:card:Footer class="layout-estimation-footer gap-2">
-				<twig:Button id="theme-1" class="btn btn-tertiary" type="button">Theme 1</twig:Button>
-				<twig:Button id="theme-2" class="btn btn-tertiary" type="button">Theme 2</twig:Button>
-			</twig:card:Footer>
-		</twig:Card>
-	</div>
+		<div class="layout-estimation">
+			<div class="layout-estimation-info">
+				<p>
+					In SCRUM Poker, each participant selects a card representing their estimate for the task at hand. Once everyone has made their selection, the cards are revealed simultaneously to facilitate discussion and consensus on the estimated effort required.
+				</p>
 
-	<div class="layout-rounds">
-		<twig:Card>
-			<twig:Card:Header class="layout-rounds-header">
-				<span>Rounds</span>
-				<twig:Button id="add-rounds" class="btn btn-secondary" type="button">➕</twig:Button>
-			</twig:Card:Header>
-			<twig:Card:Body class="layout-rounds-body">
-				<twig:RoundList roomCode="TestRoom" />
-			</twig:Card:Body>
-			<twig:Card:Footer class="layout-rounds-footer">
-				<twig:Button id="next-round" class="btn btn-primary" type="button">Next Round</twig:Button>
-			</twig:Card:Footer>
-		</twig:Card>
+				<div class="layout-timer">
+					<twig:Timer />
+				</div>
+			</div>
+
+			<twig:Card>
+				<twig:Card:Body class="layout-estimation-body">
+					<twig:EstimatePicker theme="theme-1" />
+				</twig:Card:Body>
+				<twig:card:Footer class="layout-estimation-footer gap-2">
+					<twig:Button id="theme-1" class="btn btn-tertiary" type="button">Theme 1</twig:Button>
+					<twig:Button id="theme-2" class="btn btn-tertiary" type="button">Theme 2</twig:Button>
+				</twig:card:Footer>
+			</twig:Card>
+		</div>
+
+		<div class="layout-rounds">
+			<twig:Card>
+				<twig:Card:Header class="layout-rounds-header">
+					<span>Rounds</span>
+					<twig:Button id="add-rounds" class="btn btn-secondary" type="button">➕</twig:Button>
+				</twig:Card:Header>
+				<twig:Card:Body class="layout-rounds-body">
+					<twig:RoundList roomCode="{{ roomCode }}" />
+				</twig:Card:Body>
+				<twig:Card:Footer class="layout-rounds-footer">
+					<twig:Button id="next-round" class="btn btn-primary" type="button">Next Round</twig:Button>
+				</twig:Card:Footer>
+			</twig:Card>
+		</div>
 	</div>
-</div>
 {% endblock %}

@@ -1,5 +1,20 @@
 {% extends 'layout.html.twig' %}
 
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/layout.css') }}" />
+    <link rel="stylesheet" href="{{ asset('styles/lobby.css') }}" />
+{% endblock %}
+
+{# The lobby where a new guest can join an existing room or create a new room. #}
 {% block page_content %}
-    {# The lobby where a new guest can join an existing room or create a new room. #}
+	<div class="layout-lobby">
+		<label for="guest-name" class="gr-1 gc-1">Name:</label>
+		<input id="guest-name" type="text" class="gr-1 gc-2" />
+
+		<label for="room-code" class="gr-2 gc-1">Room Code:</label>
+		<input id="room-code" type="text" class="gr-2 gc-2" />
+		<twig:Button id="join-room" class="btn btn-primary" type="button" class="gr-2 gc-3">Join Room</twig:Button>
+
+		<twig:Button id="create-room" class="btn btn-secondary" color="secondary" type="button" class="gr-3 gc-2">Create Room</twig:Button>
+	</div>
 {% endblock %}

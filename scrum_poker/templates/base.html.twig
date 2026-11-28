@@ -16,6 +16,37 @@
         <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
         <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
         <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+        <script>
+			function getUsername() {
+				return sessionStorage.getItem('username');
+			}
+
+			function setUsername(username) {
+				sessionStorage.setItem('username', username);
+			}
+
+			function getUserIcon() {
+				return sessionStorage.getItem('userIcon');
+			}
+
+			function setUserIcon(userIcon) {
+				sessionStorage.setItem('userIcon', userIcon);
+			}
+
+			function getRoomCode() {
+				return sessionStorage.getItem('roomCode');
+			}
+
+			function setRoomCode(roomCode) {
+				sessionStorage.setItem('roomCode', roomCode);
+			}
+
+			function clearStorage() {
+				sessionStorage.removeItem('username');
+				sessionStorage.removeItem('userIcon');
+				sessionStorage.removeItem('roomCode');
+			}
+		</script>
         {% endif %}
     </head>
     <body>
