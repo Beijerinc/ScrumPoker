@@ -13,12 +13,16 @@ class RoomRepository extends ServiceEntityRepository
         parent::__construct($registry, Room::class);
     }
 
-	public function exists(string $roomCode): bool
+	public function exists(?string $roomCode): bool
 	{
+		if ($roomCode === null || trim($roomCode) === '')
+		{
+			return false;
+		}
+
 		return $this->createQueryBuilder('x')->
-			andWhere('x.roomCode = :val')->
-			setParameter('val', $roomCode)->
-			orderBy('x.id', 'ASC')->
+			andWhere('x.code = :room_code')->
+			setParameter('room_code', $roomCode)->
 			setMaxResults(1)->
 			getQuery()->
 			getOneOrNullResult() != null;
@@ -39,8 +43,8 @@ class RoomRepository extends ServiceEntityRepository
 	{
     	$this->createQueryBuilder('x')->
         	update()->
-        	set('x.accessed_on', ':accessed_on')->
-			andWhere('x.roomCode = :room_code')->
+        	set('x.accessedOn', ':accessed_on')->
+			andWhere('x.code = :room_code')->
 			setParameter('room_code', $roomCode)->
 			setParameter('accessed_on', new \DateTime())->
 			getQuery()->

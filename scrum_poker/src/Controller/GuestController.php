@@ -8,7 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Serializer\SerializerInterface;
 
-#[Route('/api/Guests')]
+#[Route('/api/guests')]
 class GuestController extends AbstractController
 {
     public function __construct(

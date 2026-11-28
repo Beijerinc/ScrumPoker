@@ -24,6 +24,8 @@ class RoutesController extends AbstractController
 	#[Route('/results/{roomCode}', name: 'results')]
 	public function results(string $roomCode): Response
 	{
-		return $this->render('results.html.twig');
+		return $this->render('results.html.twig', [
+			'roomCode' => $roomCode,
+		]);
 	}
 }

@@ -4,7 +4,7 @@ namespace App\Model;
 
 class RoomValidationRequest
 {
-	public string $username;
-	public string $userIcon;
-	public string $roomCode;
+	public ?string $username = null;
+	public ?string $userIcon = null;
+	public ?string $roomCode = null;
 }

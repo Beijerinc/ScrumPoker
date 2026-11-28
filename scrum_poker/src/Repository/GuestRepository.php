@@ -25,12 +25,22 @@ class GuestRepository extends ServiceEntityRepository
 
 	public function existsAndActive(string $roomCode, string $username): bool
 	{
+		if ($roomCode === null || trim($roomCode) === '')
+		{
+			return false;
+		}
+
+		if ($username === null || trim($username) === '')
+		{
+			return false;
+		}
+
 		$result = $this->createQueryBuilder('x')->
 			andWhere('x.roomCode = :room_code')->
 			setParameter('room_code', $roomCode)->
-			andWhere('x.username = :username')->
+			andWhere('x.name = :username')->
 			setParameter('username', $username)->
-			andWhere('x.active_on >= :active_on')->
+			andWhere('x.activeOn >= :active_on')->
 			setParameter('active_on', new \DateTime('-1 minute'))->
 			select('x.id')->
     		setMaxResults(1)->
@@ -70,10 +80,10 @@ class GuestRepository extends ServiceEntityRepository
 	{
     	$this->createQueryBuilder('x')->
         	update()->
-        	set('x.active_on', ':active_on')->
+        	set('x.activeOn', ':active_on')->
 			andWhere('x.roomCode = :room_code')->
 			setParameter('room_code', $roomCode)->
-			andWhere('x.username = :username')->
+			andWhere('x.name = :username')->
 			setParameter('username', $username)->
 			setParameter('active_on', new \DateTime())->
 			getQuery()->

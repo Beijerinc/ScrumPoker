@@ -4,9 +4,9 @@ namespace App\Model;
 
 class RoomValidationResult
 {
-	public bool $isValid;
-	public string $username;
-	public string $userIcon;
-	public string $roomCode;
-	public string $errorMessage;
+	public bool $isValid = false;
+	public ?string $username = null;
+	public ?string $userIcon = null;
+	public ?string $roomCode = null;
+	public ?string $errorMessage = null;
 }

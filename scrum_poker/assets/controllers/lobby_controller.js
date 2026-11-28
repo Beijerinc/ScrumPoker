@@ -34,7 +34,7 @@ export default class extends Controller {
 		setUserIcon(validationResult.userIcon);
 		setRoomCode(validationResult.roomCode);
 
-        window.location.href = `/room`;
+        window.location.href = `/room/${validationResult.roomCode}`;
     }
 
     async createRoom() {
@@ -58,12 +58,19 @@ export default class extends Controller {
 		setUserIcon(validationResult.userIcon);
 		setRoomCode(validationResult.roomCode);
 
-        window.location.href = `/room`;
+        window.location.href = `/room/${validationResult.roomCode}`;
     }
 
 	async post(uri, body) {
 		try {
-			const response = await fetch(uri, body);
+			const response = await fetch(uri, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+					'Accept': 'application/json'
+				},
+				body: JSON.stringify(body)
+			});
 			const result = await response.json();
 
 			if (!response.ok) {

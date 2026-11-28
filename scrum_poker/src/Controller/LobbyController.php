@@ -9,10 +9,11 @@ use Doctrine\ORM\EntityManagerInterface;
 use Error;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Serializer\SerializerInterface;
 
-#[Route('/api/Lobby')]
+#[Route('/api/lobby')]
 class LobbyController extends AbstractController
 {
 	private static array $emojis = [
@@ -144,8 +145,8 @@ class LobbyController extends AbstractController
 		private GuestRepository $guestRepository
     ) {}
 
-	#[Route('/validate-join', name: 'validate-join')]
-	public function validateJoin(RoomValidationRequest $request): Response
+	#[Route('/validate-join', name: 'validate-join', methods: ['POST'])]
+	public function validateJoin( #[MapRequestPayload] RoomValidationRequest $request): Response
 	{
 		$result = new RoomValidationResult();
 
@@ -159,7 +160,7 @@ class LobbyController extends AbstractController
 				throw new Error('The guest must have a name.');
 			}
 
-			if (!$this->roomRepository->exists($result->roomCode))
+			if (!$this->roomRepository->exists($request->roomCode))
 			{
 				throw new Error('Failed to join this room: it doesn\'t exist.');
 			}
@@ -189,8 +190,8 @@ class LobbyController extends AbstractController
 		}
 	}
 
-	#[Route('/validate-create', name: 'validate-create')]
-	public function validateCreate(RoomValidationRequest $request): Response
+	#[Route('/validate-create', name: 'validate-create', methods: ['POST'])]
+	public function validateCreate( #[MapRequestPayload] RoomValidationRequest $request): Response
 	{
 		$result = new RoomValidationResult();
 
@@ -225,7 +226,7 @@ class LobbyController extends AbstractController
 		}
 	}
 
-	private function generateAvailabeRoomCode(string $roomCode): string
+	private function generateAvailabeRoomCode(?string $roomCode): string
 	{
 		$currentRoomCode = $roomCode === null || trim($roomCode) === '' ? $this->generateRoomCode() : $roomCode;
 		$currentAttempt = 0;
@@ -255,7 +256,7 @@ class LobbyController extends AbstractController
 		return $code;
 	}
 
-	private function generateGuestIcon(string $guestIcon): string
+	private function generateGuestIcon(?string $guestIcon): string
 	{
 		if ($guestIcon !== null && trim($guestIcon) !== '')
 		{
