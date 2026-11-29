@@ -17,7 +17,7 @@
 					<span>Guests</span>
 				</twig:Card:Header>
 				<twig:Card:Body class="layout-guests-body">
-					<twig:GuestList roomCode="{{ roomCode }}" />
+					<twig:GuestList id="guest-list" roomCode="{{ roomCode }}" />
 				</twig:Card:Body>
 			</twig:Card>
 		</div>
@@ -29,7 +29,7 @@
 				</p>
 
 				<div class="layout-timer">
-					<twig:Timer />
+					<twig:Timer id="timer" />
 				</div>
 			</div>
 
@@ -52,7 +52,7 @@
 					<twig:Button id="add-rounds" class="btn btn-secondary" type="button">➕</twig:Button>
 				</twig:Card:Header>
 				<twig:Card:Body class="layout-rounds-body">
-					<twig:RoundList roomCode="{{ roomCode }}" />
+					<twig:RoundList id="round-list" roomCode="{{ roomCode }}" />
 				</twig:Card:Body>
 				<twig:Card:Footer class="layout-rounds-footer">
 					<twig:Button id="next-round" class="btn btn-primary" type="button">Next Round</twig:Button>

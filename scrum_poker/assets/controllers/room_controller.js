@@ -3,7 +3,7 @@ import { getUsername, getUserIcon, setUserIcon, getRoomCode, showWarning, showEr
 import { getComponent } from '@symfony/ux-live-component';
 
 export default class extends Controller {
-    static targets = [ "estimatePicker" ];
+    static targets = [];
 
     async connect() {
 		const roomCode = getRoomCode();
@@ -34,11 +34,30 @@ export default class extends Controller {
 		console.log('Room event: ', data);
 
 		switch (data.event) {
+			case "timer_updated":
+				const timerElement = document.querySelector('#timer');
+
+				if (data.timeRemaining <= 0) {
+					// TODO: Load the estimates everyone recorded.
+				} else {
+					// TODO: Update the timer accordingly.
+				}
+				break;
+			case "guests_changed":
+				const guestElement = document.querySelector('#guest-list');
+				const guestComponent = await getComponent(guestElement);
+				await guestComponent.render();
+				break;
+			case "rounds_changed":
+				const roundElement = document.querySelector('#round-list');
+				const roundComponent = await getComponent(roundElement);
+				await roundComponent.render();
+				break;
 			case "theme_changed":
-				const element = document.querySelector('#estimate-picker');
-				const component = await getComponent(element);
-				component.set('theme', data.theme);
-				await component.render();
+				const estimateElement = document.querySelector('#estimate-picker');
+				const estimateComponent = await getComponent(estimateElement);
+				estimateComponent.set('theme', data.theme);
+				await estimateComponent.render();
 				break;
 		}
 	}

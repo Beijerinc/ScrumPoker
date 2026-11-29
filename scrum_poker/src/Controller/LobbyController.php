@@ -5,6 +5,7 @@ use App\Model\RoomValidationRequest;
 use App\Model\RoomValidationResult;
 use App\Repository\GuestRepository;
 use App\Repository\RoomRepository;
+use App\Service\EventService;
 use Doctrine\ORM\EntityManagerInterface;
 use Error;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -140,9 +141,10 @@ class LobbyController extends AbstractController
 
     public function __construct(
 		private SerializerInterface $serializer,
-        private EntityManagerInterface $entityManager,
+		private EntityManagerInterface $entityManager,
 		private RoomRepository $roomRepository,
-		private GuestRepository $guestRepository
+		private GuestRepository $guestRepository,
+		private EventService $eventService
     ) {}
 
 	#[Route('/validate-join', name: 'validate-join', methods: ['POST'])]
@@ -178,6 +180,8 @@ class LobbyController extends AbstractController
 			$this->entityManager->flush();
 
 			$result->isValid = true;
+
+			$this->eventService->broadcastGuestsChanged($result->roomCode);
 
 			return new Response($this->serializer->serialize($result, 'json'));
 		}

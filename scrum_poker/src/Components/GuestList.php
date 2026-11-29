@@ -3,11 +3,16 @@
 namespace App\Components;
 
 use App\Repository\GuestRepository;
-use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
+use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
+use Symfony\UX\LiveComponent\Attribute\LiveProp;
+use Symfony\UX\LiveComponent\DefaultActionTrait;
 
-#[AsTwigComponent()]
+#[AsLiveComponent()]
 class GuestList
 {
+    use DefaultActionTrait;
+
+	#[LiveProp(writable: true)]
 	public string $roomCode;
 
 	public function __construct(private GuestRepository $guestRepository)
