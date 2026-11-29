@@ -8,7 +8,7 @@
             "name": "Symfony: Start server",
             "type": "node-terminal",
             "request": "launch",
-            "command": "symfony server:start --open",
+            "command": "symfony server:start --open --proxy-mercure",
             "cwd": "${workspaceFolder}/scrum_poker"
         },
         {

@@ -1,0 +1,15 @@
+services:
+  mercure:
+    image: dunglas/mercure
+    restart: unless-stopped
+    environment:
+      SERVER_NAME: ':80'
+      MERCURE_PUBLISHER_JWT_KEY: ${MERCURE_JWT_SECRET}
+      MERCURE_SUBSCRIBER_JWT_KEY: ${MERCURE_JWT_SECRET}
+      MERCURE_TRUSTED_ISSUERS: 'scrumpoker'
+      MERCURE_EXTRA_DIRECTIVES: |
+        anonymous
+        cors_origins http://127.0.0.1:8000 http://127.0.0.1:8001 http://127.0.0.1:8002 http://localhost:8000 http://localhost:8001 http://localhost:8002
+        publish_origins http://127.0.0.1:8000 http://127.0.0.1:8001 http://127.0.0.1:8002 http://localhost:8000 http://localhost:8001 http://localhost:8002
+    ports:
+      - '3000:80'

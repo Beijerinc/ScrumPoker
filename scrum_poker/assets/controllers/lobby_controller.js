@@ -71,14 +71,14 @@ export default class extends Controller {
 				},
 				body: JSON.stringify(body)
 			});
-			const result = await response.json();
 
 			if (!response.ok) {
 				showError("Error", error.message);
 				return;
 			}
 
-			return result;
+			const responseText = await response.text();
+			return responseText.trim() !== '' ? JSON.parse(responseText) : null;
 		} catch (error) {
 			showError("Unexpected Error", error.message);
 		}

@@ -6,7 +6,9 @@ mercure:
             jwt:
                 secret: '%env(MERCURE_JWT_SECRET)%'
                 publish: '*'
+                subscribe: '*'
                 claims:
+                    aud: '%env(MERCURE_URL)%'
                     iss: '%env(MERCURE_JWT_ISSUER)%'
-                    sub: 'app'
-                    client_id: 'app'
+                    sub: 'scrumpoker'
+                    client_id: 'scrumpoker'

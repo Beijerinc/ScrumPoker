@@ -10,7 +10,7 @@
 
 {# The main screen showing joined guests, current estimation state of the round, and further planned rounds.composer require --dev symfony/debug-bundle #}
 {% block page_content %}
-	<div class="layout-room">
+	<div class="layout-room" data-controller="room">
 		<div class="layout-guests">
 			<twig:Card>
 				<twig:Card:Header class="layout-guests-header">
@@ -35,11 +35,12 @@
 
 			<twig:Card>
 				<twig:Card:Body class="layout-estimation-body">
-					<twig:EstimatePicker theme="theme-1" />
+					<twig:EstimatePicker id="estimate-picker" theme="theme-1" />
 				</twig:Card:Body>
 				<twig:card:Footer class="layout-estimation-footer gap-2">
-					<twig:Button id="theme-1" class="btn btn-tertiary" type="button">Theme 1</twig:Button>
-					<twig:Button id="theme-2" class="btn btn-tertiary" type="button">Theme 2</twig:Button>
+					<twig:Button id="theme-1" class="btn btn-tertiary" type="button" data-action="room#changeTheme">Theme 1</twig:Button>
+					<twig:Button id="theme-2" class="btn btn-tertiary" type="button" data-action="room#changeTheme">Theme 2</twig:Button>
+					<twig:Button id="theme-3" class="btn btn-tertiary" type="button" data-action="room#changeTheme">Theme 3</twig:Button>
 				</twig:card:Footer>
 			</twig:Card>
 		</div>

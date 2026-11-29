@@ -22,10 +22,15 @@ class EstimatePicker
 
     public function getTemplate(): string
     {
+    dump('Current theme: ' . $this->theme);
 		switch ($this->theme) {
 			case 'theme-1':
 			default:
 				return 'EstimatePicker-theme-1.html.twig';
+			case 'theme-2':
+				return 'EstimatePicker-theme-2.html.twig';
+			case 'theme-3':
+				return 'EstimatePicker-theme-3.html.twig';
 		}
     }
 }
