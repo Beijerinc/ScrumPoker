@@ -16,13 +16,19 @@ class EstimatePicker
     #[LiveProp(writable: true)]
 	public string $theme = 'theme-1';
 
+    #[LiveProp(writable: true)]
+	public bool $isRoundOver = false;
+
 	public function __construct(private RoundRepository $roundRepository)
 	{
 	}
 
     public function getTemplate(): string
     {
-    dump('Current theme: ' . $this->theme);
+		if ($this->isRoundOver)
+		{
+		}
+
 		switch ($this->theme) {
 			case 'theme-1':
 			default:

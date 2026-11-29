@@ -1,0 +1,67 @@
+.timer-frame {
+	display: grid;
+    width: 100px;
+	height: 100px;
+}
+
+.timer-buttons {
+	display: grid;
+    grid-area: 1 / 1;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.timer-button-start {
+    grid-area: 1 / 1;
+    width: 100px;
+	height: 100px;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+}
+
+.timer-button-stop {
+    grid-area: 1 / 1;
+    width: 100px;
+	height: 100px;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+}
+
+.timer-button-stop.btn {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+	--bs-btn-padding-x: 0.1rem;
+    --bs-btn-padding-y: 0.1rem;
+}
+
+.timer-spinner {
+    grid-area: 1 / 1;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.spinner-grow.timer-spinner {
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+	height: 100px;
+    --bs-spinner-animation-speed: 1.35s;
+	background-color: #21252999;
+	border-radius: 0.375rem;
+}
+
+.timer-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-area: 1 / 1;
+	font-size: 5rem;
+    width: 100px;
+	height: 100px;
+    pointer-events: none;
+}

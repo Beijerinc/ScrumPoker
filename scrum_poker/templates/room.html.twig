@@ -3,6 +3,7 @@
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('styles/layout.css') }}" />
     <link rel="stylesheet" href="{{ asset('styles/room.css') }}" />
+    <link rel="stylesheet" href="{{ asset('styles/components/Timer.css') }}" />
     <link rel="stylesheet" href="{{ asset('styles/components/GuestList.css') }}" />
     <link rel="stylesheet" href="{{ asset('styles/components/EstimatePicker.css') }}" />
     <link rel="stylesheet" href="{{ asset('styles/components/RoundList.css') }}" />
@@ -10,6 +11,10 @@
 
 {# The main screen showing joined guests, current estimation state of the round, and further planned rounds.composer require --dev symfony/debug-bundle #}
 {% block page_content %}
+	<div class="layout-room-info">
+		<span>Room: {{ roomCode }}</span>
+	</div>
+
 	<div class="layout-room" data-controller="room">
 		<div class="layout-guests">
 			<twig:Card>
@@ -29,7 +34,7 @@
 				</p>
 
 				<div class="layout-timer">
-					<twig:Timer id="timer" />
+					<twig:Timer id="timer" roomCode="{{ roomCode }}" />
 				</div>
 			</div>
 

@@ -33,6 +33,53 @@ export function clearStorage() {
 	sessionStorage.removeItem('roomCode');
 }
 
+export async function get(uri) {
+	try {
+		const response = await fetch(uri, {
+			method: 'GET',
+			headers: {
+				'Content-Type': 'application/json',
+				'Accept': 'application/json',
+				'X-GuestName': getUsername(),
+			}
+		});
+
+		if (!response.ok) {
+			showError("Error", error.message);
+			return;
+		}
+
+		const responseText = await response.text();
+		return responseText.trim() !== '' ? JSON.parse(responseText) : null;
+	} catch (error) {
+		showError("Unexpected Error", error.message);
+	}
+}
+
+export async function post(uri, body) {
+	try {
+		const response = await fetch(uri, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+				'Accept': 'application/json',
+				'X-GuestName': getUsername(),
+			},
+			body: JSON.stringify(body)
+		});
+
+		if (!response.ok) {
+			showError("Error", error.message);
+			return;
+		}
+
+		const responseText = await response.text();
+		return responseText.trim() !== '' ? JSON.parse(responseText) : null;
+	} catch (error) {
+		showError("Unexpected Error", error.message);
+	}
+}
+
 function showToast(title, message, type) {
 	const container = document.querySelector('#toast-container');
 	const element = document.querySelector('#toast-template').firstElementChild.cloneNode(true);

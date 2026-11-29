@@ -9,6 +9,8 @@ use App\Service\EventService;
 use Doctrine\ORM\EntityManagerInterface;
 use Error;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Cookie;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
@@ -148,26 +150,26 @@ class LobbyController extends AbstractController
     ) {}
 
 	#[Route('/validate-join', name: 'validate-join', methods: ['POST'])]
-	public function validateJoin( #[MapRequestPayload] RoomValidationRequest $request): Response
+	public function validateJoin( #[MapRequestPayload] RoomValidationRequest $model, Request $request): Response
 	{
 		$result = new RoomValidationResult();
 
 		try
 		{
-			$result->username = $request->username;
-			$result->userIcon = $this->generateGuestIcon($request->userIcon);
+			$result->username = $model->username;
+			$result->userIcon = $this->generateGuestIcon($model->userIcon);
 
 			if ($result->username === null || trim($result->username) === '')
 			{
 				throw new Error('The guest must have a name.');
 			}
 
-			if (!$this->roomRepository->exists($request->roomCode))
+			if (!$this->roomRepository->exists($model->roomCode))
 			{
 				throw new Error('Failed to join this room: it doesn\'t exist.');
 			}
 
-			$result->roomCode = $request->roomCode;
+			$result->roomCode = $model->roomCode;
 
 			if ($this->guestRepository->existsAndActive($result->roomCode, $result->username))
 			{
@@ -183,7 +185,20 @@ class LobbyController extends AbstractController
 
 			$this->eventService->broadcastGuestsChanged($result->roomCode);
 
-			return new Response($this->serializer->serialize($result, 'json'));
+			$response = new Response($this->serializer->serialize($result, 'json'));
+			$response->headers->setCookie(Cookie::create('guest_name')->
+				withValue($result->username)->
+				withHttpOnly(true)->
+				withSecure($request->isSecure())->
+				withSameSite(Cookie::SAMESITE_LAX)
+			);
+			$response->headers->setCookie(Cookie::create('is_host')->
+				withValue(false)->
+				withHttpOnly(true)->
+				withSecure($request->isSecure())->
+				withSameSite(Cookie::SAMESITE_LAX)
+			);
+			return $response;
 		}
 		catch (Error $e)
 		{
@@ -195,21 +210,21 @@ class LobbyController extends AbstractController
 	}
 
 	#[Route('/validate-create', name: 'validate-create', methods: ['POST'])]
-	public function validateCreate( #[MapRequestPayload] RoomValidationRequest $request): Response
+	public function validateCreate( #[MapRequestPayload] RoomValidationRequest $model, Request $request): Response
 	{
 		$result = new RoomValidationResult();
 
 		try
 		{
-			$result->username = $request->username;
-			$result->userIcon = $this->generateGuestIcon($request->userIcon);
+			$result->username = $model->username;
+			$result->userIcon = $this->generateGuestIcon($model->userIcon);
 
 			if ($result->username === null || trim($result->username) === '')
 			{
 				throw new Error('The guest must have a name.');
 			}
 
-			$result->roomCode = $this->generateAvailabeRoomCode($request->roomCode);
+			$result->roomCode = $this->generateAvailabeRoomCode($model->roomCode);
 			$newRoom = $this->roomRepository->createRoom($result->roomCode);
 			$newGuest = $this->guestRepository->createHost($result->roomCode, $result->username, $result->userIcon);
 
@@ -219,7 +234,20 @@ class LobbyController extends AbstractController
 
 			$result->isValid = true;
 
-			return new Response($this->serializer->serialize($result, 'json'));
+			$response = new Response($this->serializer->serialize($result, 'json'));
+			$response->headers->setCookie(Cookie::create('guest_name')->
+				withValue($result->username)->
+				withHttpOnly(true)->
+				withSecure($request->isSecure())->
+				withSameSite(Cookie::SAMESITE_LAX)
+			);
+			$response->headers->setCookie(Cookie::create('is_host')->
+				withValue(true)->
+				withHttpOnly(true)->
+				withSecure($request->isSecure())->
+				withSameSite(Cookie::SAMESITE_LAX)
+			);
+			return $response;
 		}
 		catch (Error $e)
 		{

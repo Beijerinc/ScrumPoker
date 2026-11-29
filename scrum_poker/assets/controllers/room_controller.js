@@ -1,5 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
-import { getUsername, getUserIcon, setUserIcon, getRoomCode, showWarning, showError } from '../app.js';
+import { getUsername, getUserIcon, setUserIcon, getRoomCode, post, showWarning, showError } from '../app.js';
 import { getComponent } from '@symfony/ux-live-component';
 
 export default class extends Controller {
@@ -9,7 +9,7 @@ export default class extends Controller {
 		const roomCode = getRoomCode();
 
 		// Can't get authorization and proxy through the web server to work. Not sure what's going on.
-		// await this.post(`/api/room/${roomCode}/broadcast-connect`);
+		// await post(`/api/room/${roomCode}/broadcast-connect`);
 
 		// const url = new URL('/.well-known/mercure');
 		// url.searchParams.set('match', `Room/${roomCode}`);
@@ -36,11 +36,19 @@ export default class extends Controller {
 		switch (data.event) {
 			case "timer_updated":
 				const timerElement = document.querySelector('#timer');
+				const isHost = timerElement.dataset.isHost === 'true';;
 
-				if (data.timeRemaining <= 0) {
-					// TODO: Load the estimates everyone recorded.
-				} else {
-					// TODO: Update the timer accordingly.
+				if (!isHost) {
+					const timerComponent = await getComponent(timerElement);
+					timerComponent.set('timeRemaining', data.timeRemaining);
+					await timerComponent.render();
+				}
+
+				if (!data.timeRemaining || data.timeRemaining <= 0) {
+					const estimateElement = document.querySelector('#estimate-picker');
+					const estimateComponent = await getComponent(estimateElement);
+					estimateComponent.set('isRoundOver', true);
+					await estimateComponent.render();
 				}
 				break;
 			case "guests_changed":
@@ -64,29 +72,6 @@ export default class extends Controller {
 
 	async changeTheme(e) {
 		const roomCode = getRoomCode();
-		await this.post(`/api/room/${roomCode}/broadcast-theme-changed`, { theme: e.target.id, });
-	}
-
-	async post(uri, body) {
-		try {
-			const response = await fetch(uri, {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json',
-					'Accept': 'application/json'
-				},
-				body: JSON.stringify(body)
-			});
-
-			if (!response.ok) {
-				showError("Error", error.message);
-				return;
-			}
-
-			const responseText = await response.text();
-			return responseText.trim() !== '' ? JSON.parse(responseText) : null;
-		} catch (error) {
-			showError("Unexpected Error", error.message);
-		}
+		await post(`/api/room/${roomCode}/broadcast-theme-changed`, { theme: e.target.id, });
 	}
 }

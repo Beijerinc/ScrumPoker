@@ -1,3 +1,8 @@
+.layout-room-info {
+	display: flex;
+	justify-content: flex-end;
+}
+
 .layout-room {
 	display: flex;
 	flex-direction: row;

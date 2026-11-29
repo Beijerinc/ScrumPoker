@@ -1,5 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
-import { getUsername, setUsername, getUserIcon, setUserIcon, setRoomCode, showWarning, showError } from '../app.js';
+import { getUsername, setUsername, getUserIcon, setUserIcon, setRoomCode, post, showWarning, showError } from '../app.js';
 
 export default class extends Controller {
     static targets = ['guestName', 'roomCode'];
@@ -23,7 +23,7 @@ export default class extends Controller {
 			return;
 		}
 
-		const validationResult = await this.post(`/api/lobby/validate-join`, { username: username, userIcon: userIcon, roomCode: roomCode, });
+		const validationResult = await post(`/api/lobby/validate-join`, { username: username, userIcon: userIcon, roomCode: roomCode, });
 
 		if (!validationResult.isValid) {
 			showWarning("Cannot Join Room", validationResult.errorMessage);
@@ -47,7 +47,7 @@ export default class extends Controller {
 			return;
 		}
 
-		const validationResult = await this.post(`/api/lobby/validate-create`, { username: username, userIcon: userIcon, roomCode: roomCode, });
+		const validationResult = await post(`/api/lobby/validate-create`, { username: username, userIcon: userIcon, roomCode: roomCode, });
 
 		if (!validationResult.isValid) {
 			showWarning("Cannot Create Room", validationResult.errorMessage);
@@ -60,27 +60,4 @@ export default class extends Controller {
 
         window.location.href = `/room/${validationResult.roomCode}`;
     }
-
-	async post(uri, body) {
-		try {
-			const response = await fetch(uri, {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json',
-					'Accept': 'application/json'
-				},
-				body: JSON.stringify(body)
-			});
-
-			if (!response.ok) {
-				showError("Error", error.message);
-				return;
-			}
-
-			const responseText = await response.text();
-			return responseText.trim() !== '' ? JSON.parse(responseText) : null;
-		} catch (error) {
-			showError("Unexpected Error", error.message);
-		}
-	}
 }

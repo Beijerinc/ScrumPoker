@@ -9,9 +9,8 @@
 }
 
 .estimate-body {
-    display: flex;
-    justify-content: center;
     display: grid;
+    justify-content: center;
 }
 
 .estimate-body p {

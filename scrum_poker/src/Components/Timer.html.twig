@@ -1,3 +1,15 @@
-<div class="timer-frame" {{ attributes }}>
-	<twig:Spinner label="Loading search results..." />
+<div data-is-host="{{ isHost ? 'true' : 'false' }}" {{ attributes }}>
+	<div class="timer-frame" data-controller="timer">
+		{% if isHost %}
+			<div class="timer-buttons">
+				<twig:Button class="timer-button-start" outline
+							 data-timer-target="startButton" data-action="timer#start">▶</twig:Button>
+				<twig:Button class="timer-button-stop" style="visibility: hidden" outline
+							 data-timer-target="stopButton" data-action="timer#start">⏹</twig:Button>
+			</div>
+		{% endif %}
+
+		<twig:Spinner class="timer-spinner" type="grow" style="visibility: {{ timeRemaining is same as(0) or timeRemaining is null ? 'hidden' : 'visible' }}" data-timer-target="spinner" />
+		<label class="timer-number" style="visibility: {{ timeRemaining is same as(0) or timeRemaining is null ? 'hidden' : 'visible' }}" data-timer-target="timerNumber">{{ timeRemaining }}</label>
+	</div>
 </div>
