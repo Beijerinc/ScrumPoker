@@ -37,4 +37,10 @@ Todo:
  v Add finish button that leads to the results page.
  v Fill out the result page.
  v Make guest emoji settable and update across all clients.
- * Do better on styling :'(.
+ * Fix styling of the estimation cards. Only Theme-1 was fixed to work with the 'result view'.
+ * Think of emoji's for Theme-1's 1h, 2h and 2d estimates.
+ * Only the host is allowed to swap themes because this can be destructive to how estimation occurs.
+ * Fix room start: do you need to press Next first before starting estimation (show visually by hiding the ability to estimate) or should you auto-add one?
+ * The host should be able to select a consensus estimation after a round is over (before pressing Next).
+ * Add ability to describe rounds with e.g. BLI numbers or something using the add button. How to handle pre-added rounds or already closed rounds?
+ * Do better on styling :'( => Fix general layout and apply an overal theme.
