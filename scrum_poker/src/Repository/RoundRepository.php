@@ -24,6 +24,22 @@ class RoundRepository extends ServiceEntityRepository
 			getResult();
 	}
 
+	public function getEstimatesOfActiveRound(string $roomCode): ?array
+	{
+		$activeRoundEstimates = $this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.isActive = :is_active')->
+			setParameter('is_active', true)->
+			orderBy('x.nr', 'ASC')->
+			select('x.estimates')->
+			setMaxResults(1)->
+			getQuery()->
+			getOneOrNullResult(Query::HYDRATE_ARRAY);
+
+		return $activeRoundEstimates['estimates'] ?? null;
+	}
+
 	public function saveEstimateOnActiveRound(string $roomCode, string $estimateValue, string $username, string $userIcon): void
 	{
 		$activeRound = $this->createQueryBuilder('x')->

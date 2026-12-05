@@ -13,7 +13,6 @@ export default class extends Controller {
 
 		await component.action('selected', {
 			value,
-			roomCode: getRoomCode(),
 			username: getUsername(),
 			userIcon: getUserIcon(),
 		});

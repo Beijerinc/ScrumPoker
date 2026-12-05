@@ -8,12 +8,16 @@ use Symfony\UX\LiveComponent\Attribute\LiveAction;
 use Symfony\UX\LiveComponent\Attribute\LiveArg;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
+use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
 use Symfony\UX\TwigComponent\Attribute\FromMethod;
 
 #[AsLiveComponent(template: new FromMethod('getTemplate'))]
 class EstimatePicker
 {
     use DefaultActionTrait;
+
+    #[LiveProp()]
+	public ?string $roomCode = null;
 
     #[LiveProp(writable: true)]
 	public string $theme = 'theme-1';
@@ -24,6 +28,17 @@ class EstimatePicker
     #[LiveProp(writable: true)]
 	public bool $isRoundOver = false;
 
+	#[ExposeInTemplate]
+	public function getEstimates(): ?array
+	{
+		if (!$this->isRoundOver)
+		{
+			return null;
+		}
+
+		return $this->roundService->getEstimates($this->roomCode);
+	}
+
 	public function __construct(
 		private RoundService $roundService)
 	{
@@ -33,6 +48,7 @@ class EstimatePicker
     {
 		if ($this->isRoundOver)
 		{
+			return 'EstimatePicker-round-over.html.twig';
 		}
 
 		switch ($this->theme) {
@@ -47,9 +63,9 @@ class EstimatePicker
     }
 
 	#[LiveAction]
-	public function selected(#[LiveArg] string $value, #[LiveArg] string $roomCode, #[LiveArg] string $username, #[LiveArg] string $userIcon): void
+	public function selected(#[LiveArg] string $value, #[LiveArg] string $username, #[LiveArg] string $userIcon): void
 	{
-		$this->roundService->saveEstimateOnActiveRound($roomCode, $value, $username, $userIcon);
+		$this->roundService->saveEstimateOnActiveRound($this->roomCode, $value, $username, $userIcon);
 		$this->selectedEstimate = $value;
 	}
 }

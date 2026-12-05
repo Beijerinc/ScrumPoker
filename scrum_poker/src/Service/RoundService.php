@@ -54,4 +54,9 @@ class RoundService
 			throw $e;
 		}
 	}
+
+	public function getEstimates(string $roomCode): ?array
+	{
+		return $this->roundRepository->getEstimatesOfActiveRound($roomCode);
+	}
 }
