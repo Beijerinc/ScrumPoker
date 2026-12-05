@@ -5,6 +5,7 @@ use App\Model\RoomValidationRequest;
 use App\Model\RoomValidationResult;
 use App\Repository\GuestRepository;
 use App\Repository\RoomRepository;
+use App\Repository\RoundRepository;
 use App\Service\EventService;
 use Doctrine\ORM\EntityManagerInterface;
 use Error;
@@ -145,6 +146,7 @@ class LobbyController extends AbstractController
 		private SerializerInterface $serializer,
 		private EntityManagerInterface $entityManager,
 		private RoomRepository $roomRepository,
+		private RoundRepository $roundRepository,
 		private GuestRepository $guestRepository,
 		private EventService $eventService
     ) {}
@@ -226,9 +228,11 @@ class LobbyController extends AbstractController
 
 			$result->roomCode = $this->generateAvailabeRoomCode($model->roomCode);
 			$newRoom = $this->roomRepository->createRoom($result->roomCode);
+			$firstRound = $this->roundRepository->ensureNextRound($result->roomCode);
 			$newGuest = $this->guestRepository->createHost($result->roomCode, $result->username, $result->userIcon);
 
 			$this->entityManager->persist($newRoom);
+			$this->entityManager->persist($firstRound);
 			$this->entityManager->persist($newGuest);
 			$this->entityManager->flush();
 
