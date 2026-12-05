@@ -1,0 +1,8 @@
+.layout-results-info {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.layout-results {
+	display: flex;
+}

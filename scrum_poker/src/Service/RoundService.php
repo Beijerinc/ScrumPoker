@@ -59,4 +59,9 @@ class RoundService
 	{
 		return $this->roundRepository->getEstimatesOfActiveRound($roomCode);
 	}
+
+	public function getRounds(string $roomCode): ?array
+	{
+		return $this->roundRepository->findRoundsOfRoom($roomCode);
+	}
 }

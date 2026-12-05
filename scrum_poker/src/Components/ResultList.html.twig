@@ -1,2 +1,32 @@
-<div class="result-list">
+<div {{ attributes }}>
+	<div class="result-list">
+		{% for round in rounds %}
+			<twig:Card class="result-card">
+				<twig:Card:Header class="result-header">
+					<span>{{ round.name ?? 'Round '~round.nr }}</span>
+				</twig:Card:Header>
+				<twig:Card:Body class="result-body">
+					{% for estimate in round.estimates|
+						default([])|
+						sort((a, b) =>
+							(a['guest']|default(null) is null ? 1 : 0) <=> (b['guest']|default(null) is null ? 1 : 0) ?:
+							(a['guest']['name']|default('')|lower <=> b['guest']['name']|default('')|lower)) %}
+						<twig:Card class="estimate-card {{ estimate['guest']|default(null) is null ? 'border-primary' : '' }}">
+							<twig:Card:Body class="estimate-body">
+								<twig:Card:Text class="estimate-main-icon">{{ estimate['value'] }}</twig:Card:Text>
+							</twig:Card:Body>
+							<twig:Card:Footer class="estimate-footer">
+								{% if estimate['guest']|default(null) is not null %}
+									<twig:Card:Text class="estimate-guest-name">{{ estimate['guest']['name'] }}</twig:Card:Text>
+									<twig:Card:Text class="estimate-guest-icon">{{ estimate['guest']['icon'] }}</twig:Card:Text>
+								{% else %}
+									<twig:Card:Text class="estimate-guest-name">Consensus</twig:Card:Text>
+								{% endif %}
+							</twig:Card:Footer>
+						</twig:Card>
+					{% endfor %}
+				</twig:Card:Body>
+			</twig:Card>
+		{% endfor %}
+	</div>
 </div>

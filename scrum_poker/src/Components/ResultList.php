@@ -2,20 +2,22 @@
 
 namespace App\Components;
 
-use App\Repository\RoundRepository;
+use App\Service\RoundService;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
+use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
 
 #[AsTwigComponent()]
 class ResultList
 {
 	public string $roomCode;
 
-	public function __construct(private RoundRepository $roundRepository)
+	#[ExposeInTemplate]
+	public function getRounds(): ?array
 	{
+		return $this->roundService->getRounds($this->roomCode);
 	}
 
-	public function getRounds(): array
+	public function __construct(private RoundService $roundService)
 	{
-		return $this->roundRepository->findRoundsOfRoom($this->roomCode);
 	}
 }

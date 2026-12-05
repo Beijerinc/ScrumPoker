@@ -1,0 +1,63 @@
+.result-list {
+    display: flex;
+	flex-direction: column;
+    gap: 0.5rem;
+}
+
+.result-card {
+}
+
+.result-header {
+}
+
+.result-body {
+	display: flex;
+	flex-direction: row;
+	gap: 0.5rem;
+}
+
+.estimate-card:not(.border-primary) {
+    margin: 4px;
+}
+
+.estimate-card.border-primary {
+	--bs-border-width: 5px;
+}
+
+.estimate-body {
+    justify-content: center;
+}
+
+.estimate-body p {
+	margin: 0px;
+}
+
+.estimate-main-icon {
+	display: flex;
+	font-size: 2rem;
+}
+
+.estimate-footer {
+    display: flex;
+    align-items: center;
+}
+
+.estimate-footer.card-footer {
+	border-top-width: 1px;
+}
+
+.estimate-guest-name {
+	display: inline-flex;
+    flex: 1 1 0;
+    min-width: 0;
+	margin-bottom: 0px;
+}
+
+.estimate-guest-icon {
+	display: inline-flex;
+    flex: 0 0 24px;
+    flex-shrink: 0;
+    text-align: center;
+	margin-left: 5px;
+	margin-right: 5px;
+}
