@@ -32,8 +32,8 @@ Screens:
 Todo:
  v Record which round is the current round. When pressing next on last round, just create another one on server, make it current, update rounds on all clients.
  v Make estimate cards selectable and push selection to server on current round.
- * Make the timer end cause a refresh of the EstimatePicker with end result of estimates. Each estimate should have a name assigned to it so you know who estimated what.
- * Fix host timer running fast. Maybe loop it through the broadcast system after all...
+ v Make the timer end cause a refresh of the EstimatePicker with end result of estimates. Each estimate should have a name assigned to it so you know who estimated what.
+ v Fix host timer running fast. Maybe loop it through the broadcast system after all...
  * Add finish button that leads to the results page.
  * Fill out the result page.
  * Make guest emoji settable and update across all clients.
