@@ -1,10 +1,12 @@
 <?php
 namespace App\Controller;
 
+use App\Model\GuestModel;
 use App\Repository\GuestRepository;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Service\EventService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Serializer\SerializerInterface;
 
@@ -13,8 +15,8 @@ class GuestController extends AbstractController
 {
     public function __construct(
 		private SerializerInterface $serializer,
-        private EntityManagerInterface $entityManager,
-		private GuestRepository $guestRepository
+		private GuestRepository $guestRepository,
+		private EventService $eventService
     ) {}
 
 	#[Route('/{roomCode}', name: 'get-guests-of-room')]
@@ -22,5 +24,14 @@ class GuestController extends AbstractController
 	{
 		$guests = $this->guestRepository->findGuestsOfRoom($roomCode);
 		return new Response($this->serializer->serialize($guests, 'json'));
+	}
+
+	#[Route('/{roomCode}/update', name: 'update-guest', methods: ['POST'])]
+	public function updateGuest(string $roomCode, #[MapRequestPayload] GuestModel $guestModel): Response
+	{
+		$this->guestRepository->updateGuestIcon($roomCode, $guestModel->username, $guestModel->userIcon);
+		$this->eventService->broadcastGuestsChanged($roomCode);
+
+		return new Response('', Response::HTTP_OK);
 	}
 }

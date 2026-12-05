@@ -1,21 +1,33 @@
-<div class="guest-list" {{ attributes }}>
-	<ul class="guest-list-box">
-		{% for guest in computed.getGuests() %}
-			<li class="guest-list-item">
-                <span class="guest-crown">
-                    {{ guest.isHost ? '👑' : '' }}
-                </span>
+<div id="guest-list" {{ attributes }}>
+	<div class="guest-list" data-controller="guest">
+		<ul class="guest-list-box">
+			{% for guest in computed.getGuests() %}
+				<li class="guest-list-item">
+					<span class="guest-crown">
+						{{ guest.isHost ? '👑' : '' }}
+					</span>
 
-                <span class="guest-name">
-                    {{ guest.name }}
-                </span>
+					<span class="guest-name">
+						{{ guest.name }}
+					</span>
 
-                <span class="guest-icon">
-                    {{ guest.icon }}
-                </span>
-			</li>
-		{% else %}
-			<li>No one is in the room. Wait, how are you seeing this?</li>
-		{% endfor %}
-	</ul>
+					<div class="guest-icon-container">
+						<span class="guest-icon">
+							{{ guest.icon }}
+						</span>
+
+						<twig:Badge class="guest-me-tag position-absolute top-0 start-100 translate-middle" pill color="danger" hidden>
+							me
+						</twig:Badge>
+
+						<div class="guest-emoji-picker" hidden>
+							<emoji-picker></emoji-picker>
+						</div>
+					</div>
+				</li>
+			{% else %}
+				<li>No one is in the room. Wait, how are you seeing this?</li>
+			{% endfor %}
+		</ul>
+	</div>
 </div>

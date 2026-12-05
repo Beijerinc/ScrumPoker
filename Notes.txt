@@ -36,5 +36,5 @@ Todo:
  v Fix host timer running fast. Maybe loop it through the broadcast system after all...
  v Add finish button that leads to the results page.
  v Fill out the result page.
- * Make guest emoji settable and update across all clients.
+ v Make guest emoji settable and update across all clients.
  * Do better on styling :'(.

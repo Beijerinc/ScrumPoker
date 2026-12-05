@@ -12,34 +12,59 @@
 	display: flex;
 	padding-top: 4px;
 	padding-bottom: 4px;
-    padding-left: 16px;
-    padding-right: 16px;
+	padding-left: 16px;
+	padding-right: 16px;
 }
 
 .guest-list-item:hover {
 	background: #e5e5e5;
 }
 
+.guest-list-item.me {
+	background: #48484848;
+}
+
 .guest-crown {
 	display: inline-flex;
-    flex: 0 0 24px;
-    flex-shrink: 0;
-    text-align: center;
+	flex: 0 0 24px;
+	flex-shrink: 0;
+	text-align: center;
 	margin-left: 5px;
 	margin-right: 5px;
 }
 
 .guest-name {
 	display: inline-flex;
-    flex: 1 1 0;
-    min-width: 0;
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.guest-icon-container {
+	position: relative;
+	display: inline-flex;
+	flex: 0 0 24px;
+	flex-shrink: 0;
+	text-align: center;
+	margin-left: 5px;
+	margin-right: 5px;
 }
 
 .guest-icon {
 	display: inline-flex;
-    flex: 0 0 24px;
-    flex-shrink: 0;
-    text-align: center;
+	flex: 0 0 24px;
+	flex-shrink: 0;
+	text-align: center;
 	margin-left: 5px;
 	margin-right: 5px;
+}
+
+.guest-me-tag {
+	z-index: 1100;
+}
+
+.guest-emoji-picker {
+	position: absolute;
+	top: 0;
+	left: 100%;
+	z-index: 1000;
 }

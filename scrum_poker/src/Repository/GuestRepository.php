@@ -19,7 +19,8 @@ class GuestRepository extends ServiceEntityRepository
 		return $this->createQueryBuilder('x')->
 			andWhere('x.roomCode = :room_code')->
 			setParameter('room_code', $roomCode)->
-			orderBy('x.id', 'ASC')->
+			orderBy('x.isHost', 'DESC')->
+			addOrderBy('x.name', 'ASC')->
 			getQuery()->
 			getResult();
 	}
@@ -87,6 +88,20 @@ class GuestRepository extends ServiceEntityRepository
 			andWhere('x.name = :username')->
 			setParameter('username', $username)->
 			setParameter('active_on', new \DateTime())->
+			getQuery()->
+			execute();
+	}
+
+	public function updateGuestIcon(string $roomCode, string $username, string $userIcon)
+	{
+		$this->createQueryBuilder('x')->
+			update()->
+			set('x.icon', ':icon')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.name = :username')->
+			setParameter('username', $username)->
+			setParameter('icon', $userIcon)->
 			getQuery()->
 			execute();
 	}
