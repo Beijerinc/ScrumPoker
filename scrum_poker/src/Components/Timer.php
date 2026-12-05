@@ -2,7 +2,6 @@
 
 namespace App\Components;
 
-use App\Repository\RoundRepository;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
@@ -19,7 +18,7 @@ class Timer
 	#[LiveProp()]
 	public bool $isHost = false;
 
-	public function __construct(RequestStack $requestStack, private RoundRepository $roundRepository)
+	public function __construct(RequestStack $requestStack)
 	{
 		$this->isHost = $requestStack->getCurrentRequest()?->cookies->get('is_host') ?? false;
 	}

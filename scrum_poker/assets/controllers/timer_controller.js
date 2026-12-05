@@ -8,7 +8,7 @@ export default class extends Controller {
     }
 
 	disconnect() {
-		this.stop();
+		this.stop(true);
 	}
 
     async start() {
@@ -20,20 +20,19 @@ export default class extends Controller {
 		this.tick();
     }
 
-	stop() {
+	async stop(shouldBroadcast = true) {
         if (this.timer) {
             clearTimeout(this.timer);
 			this.timer = null;
         }
+
+		if (shouldBroadcast) {
+			await post(`/api/room/${getRoomCode()}/broadcast-timer`, { timeRemaining: null, });
+		}
     }
 
 	async tick() {
-		this.stop();
-		this.startButtonTarget.style.visibility = this.timeRemaining ? 'hidden' : 'visible';
-		this.stopButtonTarget.style.visibility = this.timeRemaining ? 'visible' : 'hidden';
-		this.spinnerTarget.style.visibility = this.timeRemaining ? 'visible' : 'hidden';
-		this.timerNumberTarget.style.visibility = this.timeRemaining ? 'visible' : 'hidden';
-		this.timerNumberTarget.textContent = this.timeRemaining;
+		this.stop(false);
 
 		await post(`/api/room/${getRoomCode()}/broadcast-timer`, { timeRemaining: this.timeRemaining || null, });
 

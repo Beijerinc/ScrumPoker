@@ -3,9 +3,11 @@
 		{% if isHost %}
 			<div class="timer-buttons">
 				<twig:Button class="timer-button-start" outline
+							 style="visibility: {{ timeRemaining is same as(0) or timeRemaining is null ? 'visible' : 'hidden' }}"
 							 data-timer-target="startButton" data-action="timer#start">▶</twig:Button>
 				<twig:Button class="timer-button-stop" style="visibility: hidden" outline
-							 data-timer-target="stopButton" data-action="timer#start">⏹</twig:Button>
+							 style="visibility: {{ timeRemaining is same as(0) or timeRemaining is null ? 'hidden' : 'visible' }}"
+							 data-timer-target="stopButton" data-action="timer#stop">⏹</twig:Button>
 			</div>
 		{% endif %}
 

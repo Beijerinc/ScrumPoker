@@ -36,13 +36,10 @@ export default class extends Controller {
 		switch (data.event) {
 			case "timer_updated":
 				const timerElement = document.querySelector('#timer');
-				const isHost = timerElement.dataset.isHost === 'true';;
 
-				if (!isHost) {
-					const timerComponent = await getComponent(timerElement);
-					timerComponent.set('timeRemaining', data.timeRemaining);
-					await timerComponent.render();
-				}
+				const timerComponent = await getComponent(timerElement);
+				timerComponent.set('timeRemaining', data.timeRemaining);
+				await timerComponent.render();
 
 				if (!data.timeRemaining || data.timeRemaining <= 0) {
 					const estimateElement = document.querySelector('#estimate-picker');
