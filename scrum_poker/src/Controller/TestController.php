@@ -13,10 +13,10 @@ use Symfony\Component\Serializer\SerializerInterface;
 #[Route('/api/test')]
 class TestController extends AbstractController
 {
-    public function __construct(
+	public function __construct(
 		private SerializerInterface $serializer,
-        private EntityManagerInterface $entityManager
-    ) {}
+		private EntityManagerInterface $entityManager
+	) {}
 
 	#[Route('/create', name: 'create-test-data')]
 	public function createTestData(): Response
@@ -26,6 +26,7 @@ class TestController extends AbstractController
 
 		$room = new Room();
 		$room->setCode($roomCode);
+		$room->setTheme('theme-3');
 		$room->setCreatedOn($now);
 		$room->setAccessedOn($now);
 

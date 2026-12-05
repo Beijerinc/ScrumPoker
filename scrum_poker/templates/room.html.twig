@@ -40,13 +40,15 @@
 
 			<twig:Card>
 				<twig:Card:Body class="layout-estimation-body">
-					<twig:EstimatePicker id="estimate-picker" roomCode="{{ roomCode }}" theme="theme-1" />
+					<twig:EstimatePicker id="estimate-picker" roomCode="{{ roomCode }}" theme="{{ theme }}" />
 				</twig:Card:Body>
-				<twig:card:Footer class="layout-estimation-footer gap-2">
-					<twig:Button id="theme-1" class="btn btn-tertiary" type="button" data-action="room#changeTheme">Theme 1</twig:Button>
-					<twig:Button id="theme-2" class="btn btn-tertiary" type="button" data-action="room#changeTheme">Theme 2</twig:Button>
-					<twig:Button id="theme-3" class="btn btn-tertiary" type="button" data-action="room#changeTheme">Theme 3</twig:Button>
-				</twig:card:Footer>
+				{% if app.request.cookies.get('is_host') %}
+					<twig:card:Footer class="layout-estimation-footer gap-2">
+						<twig:Button id="theme-1" class="btn btn-tertiary" type="button" data-action="room#changeTheme">Theme 1</twig:Button>
+						<twig:Button id="theme-2" class="btn btn-tertiary" type="button" data-action="room#changeTheme">Theme 2</twig:Button>
+						<twig:Button id="theme-3" class="btn btn-tertiary" type="button" data-action="room#changeTheme">Theme 3</twig:Button>
+					</twig:card:Footer>
+				{% endif %}
 			</twig:Card>
 		</div>
 

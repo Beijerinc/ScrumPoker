@@ -33,7 +33,7 @@
 	justify-content: space-between;
 	align-items: center;
     min-width: 0;
-	padding: 8px;
+	padding: 0px 0px 8px 8px;
     width: 100%;
     box-sizing: border-box;
 }
@@ -48,7 +48,6 @@
 .layout-timer {
 	display: flex;
     align-items: center;
-	margin-right: 16px;
 }
 
 .layout-estimation {

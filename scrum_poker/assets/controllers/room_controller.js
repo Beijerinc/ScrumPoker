@@ -73,7 +73,7 @@ export default class extends Controller {
 
 	async changeTheme(e) {
 		const roomCode = getRoomCode();
-		await post(`/api/room/${roomCode}/broadcast-theme-changed`, { theme: e.target.id, });
+		await post(`/api/room/${roomCode}/theme`, { theme: e.target.id, });
 	}
 
 	async nextRound() {

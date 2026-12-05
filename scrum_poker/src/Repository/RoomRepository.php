@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Room;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 
 class RoomRepository extends ServiceEntityRepository
@@ -26,6 +27,29 @@ class RoomRepository extends ServiceEntityRepository
 			setMaxResults(1)->
 			getQuery()->
 			getOneOrNullResult() != null;
+	}
+
+	public function getTheme(string $roomCode): string
+	{
+		return $this->createQueryBuilder('x')->
+			andWhere('x.code = :room_code')->
+			setParameter('room_code', $roomCode)->
+			select('x.theme')->
+			setMaxResults(1)->
+			getQuery()->
+			getOneOrNullResult(Query::HYDRATE_SINGLE_SCALAR) ?? 'theme-1';
+	}
+
+	public function changeRoomTheme(string $roomCode, string $theme): void
+	{
+		$this->createQueryBuilder('x')->
+			update()->
+			set('x.theme', ':theme')->
+			andWhere('x.code = :room_code')->
+			setParameter('room_code', $roomCode)->
+			setParameter('theme', $theme)->
+			getQuery()->
+			execute();
 	}
 
 	public function createRoom(string $roomCode): Room

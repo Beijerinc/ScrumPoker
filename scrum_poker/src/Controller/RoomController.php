@@ -46,25 +46,10 @@ class RoomController extends AbstractController
 		return new Response('', Response::HTTP_OK);
 	}
 
-	#[Route('/{roomCode}/broadcast-guests-changed', name: 'broadcast-guests-changed')]
-	public function broadcastGuestsChanged(string $roomCode): Response
+	#[Route('/{roomCode}/theme', name: 'theme-room')]
+	public function themeRoom(string $roomCode, #[MapRequestPayload] ThemeModel $themeModel): Response
 	{
-		$this->roomRepository->markRoomAsActive($roomCode);
-		$this->eventService->broadcastGuestsChanged($roomCode);
-		return new Response('', Response::HTTP_OK);
-	}
-
-	#[Route('/{roomCode}/broadcast-rounds-changed', name: 'broadcast-rounds-changed')]
-	public function broadcastRoundsChanged(string $roomCode): Response
-	{
-		$this->roomRepository->markRoomAsActive($roomCode);
-		$this->eventService->broadcastRoundsChanged($roomCode);
-		return new Response('', Response::HTTP_OK);
-	}
-
-	#[Route('/{roomCode}/broadcast-theme-changed', name: 'broadcast-theme-changed')]
-	public function broadcastThemeChanged(string $roomCode, #[MapRequestPayload] ThemeModel $themeModel): Response
-	{
+		$this->roomRepository->changeRoomTheme($roomCode, $themeModel->theme);
 		$this->roomRepository->markRoomAsActive($roomCode);
 		$this->eventService->broadcastThemeChanged($roomCode, $themeModel);
 		return new Response('', Response::HTTP_OK);

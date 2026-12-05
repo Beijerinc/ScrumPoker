@@ -48,7 +48,14 @@ class EstimatePicker
     {
 		if ($this->isRoundOver)
 		{
-			return 'EstimatePicker-round-over.html.twig';
+			switch ($this->theme) {
+				case 'theme-1':
+				default:
+					return 'EstimatePicker-round-over-card-theme.html.twig';
+				case 'theme-2':
+				case 'theme-3':
+					return 'EstimatePicker-round-over-icon-theme.html.twig';
+			}
 		}
 
 		switch ($this->theme) {
