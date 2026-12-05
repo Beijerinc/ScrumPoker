@@ -20,6 +20,15 @@
 	background: #e5e5e5;
 }
 
+.round-active {
+	display: inline-flex;
+    flex: 0 0 24px;
+    flex-shrink: 0;
+    text-align: center;
+	margin-left: 5px;
+	margin-right: 5px;
+}
+
 .round-content {
 	display: inline-flex;
     flex: 1 1 0;

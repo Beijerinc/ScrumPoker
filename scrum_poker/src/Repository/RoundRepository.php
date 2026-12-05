@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Round;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 
 class RoundRepository extends ServiceEntityRepository
@@ -16,10 +17,131 @@ class RoundRepository extends ServiceEntityRepository
 	public function findRoundsOfRoom(string $roomCode): array
 	{
 		return $this->createQueryBuilder('x')->
-			andWhere('x.roomCode = :val')->
-			setParameter('val', $roomCode)->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
 			orderBy('x.nr', 'ASC')->
 			getQuery()->
 			getResult();
+	}
+
+	public function ensureNextRound(string $roomCode): ?Round
+	{
+		$activeRoundNr = $this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.isActive = :is_active')->
+			setParameter('is_active', true)->
+			select('x.nr')->
+			setMaxResults(1)->
+			getQuery()->
+			getOneOrNullResult(Query::HYDRATE_SINGLE_SCALAR) ?? 0;
+
+		$nextRoundId = $this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.nr > :nr')->
+			setParameter('nr', $activeRoundNr)->
+			orderBy('x.nr', 'ASC')->
+			select('x.id')->
+			setMaxResults(1)->
+			getQuery()->
+			getOneOrNullResult(Query::HYDRATE_SINGLE_SCALAR);
+
+		if ($nextRoundId !== null) {
+			return null;
+		}
+
+		$nextRound = new Round();
+		$nextRound->setRoomCode($roomCode);
+		$nextRound->setNr($activeRoundNr + 1);
+		$nextRound->setIsActive(true);
+		return $nextRound;
+	}
+
+	public function markNextRoundActive(string $roomCode): void
+	{
+		$activeRound = $this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.isActive = :is_active')->
+			setParameter('is_active', true)->
+			orderBy('x.nr', 'ASC')->
+			setMaxResults(1)->
+			getQuery()->
+			getOneOrNullResult();
+
+		if ($activeRound === null) {
+			$firstRound = $this->createQueryBuilder('x')->
+				andWhere('x.roomCode = :room_code')->
+				setParameter('room_code', $roomCode)->
+				orderBy('x.nr', 'ASC')->
+				setMaxResults(1)->
+				getQuery()->
+				getOneOrNullResult();
+
+			if ($firstRound !== null) {
+				$firstRound->setIsActive(true);
+			}
+			return;
+		}
+
+		$nextRound =$this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.nr > :nr')->
+			setParameter('nr', $activeRound->getNr())->
+			orderBy('x.nr', 'ASC')->
+			setMaxResults(1)->
+			getQuery()->
+			getOneOrNullResult();
+
+		if ($nextRound !== null) {
+			$activeRound->setIsActive(false);
+			$nextRound->setIsActive(true);
+		}
+	}
+
+	public function hasFutureRounds(string $roomCode): bool
+	{
+		$activeRoundNr = $this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.isActive = :is_active')->
+			setParameter('is_active', true)->
+			select('x.nr')->
+			setMaxResults(1)->
+			getQuery()->
+			getOneOrNullResult(Query::HYDRATE_SINGLE_SCALAR) ?? 0;
+
+		$nextRoundId = $this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.nr > :nr')->
+			setParameter('nr', $activeRoundNr)->
+			orderBy('x.nr', 'ASC')->
+			select('x.id')->
+			setMaxResults(1)->
+			getQuery()->
+			getOneOrNullResult(Query::HYDRATE_SINGLE_SCALAR);
+
+		return $nextRoundId !== null;
+	}
+
+	public function markAllRoundsInactive(string $roomCode): void
+	{
+		$rounds = $this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			orderBy('x.nr', 'ASC')->
+			getQuery()->
+			getResult();
+
+		if ($rounds === null) {
+			return;
+		}
+
+		foreach ($rounds as $round) {
+			$round->setIsActive(false);
+		}
 	}
 }

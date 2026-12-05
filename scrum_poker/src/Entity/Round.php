@@ -23,6 +23,9 @@ class Round
 	#[ORM\Column(length: 100, nullable: true)]
 	private ?string $name = null;
 
+	#[ORM\Column()]
+	private ?bool $isActive = false;
+
 	#[ORM\Column(nullable: true)]
 	private ?array $estimates = null;
 
@@ -63,6 +66,18 @@ class Round
 	public function setName(?string $name): static
 	{
 		$this->name = $name;
+
+		return $this;
+	}
+
+	public function getIsActive(): ?bool
+	{
+		return $this->isActive;
+	}
+
+	public function setIsActive(bool $isActive): static
+	{
+		$this->isActive = $isActive;
 
 		return $this;
 	}

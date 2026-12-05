@@ -60,7 +60,8 @@
 					<twig:RoundList id="round-list" roomCode="{{ roomCode }}" />
 				</twig:Card:Body>
 				<twig:Card:Footer class="layout-rounds-footer">
-					<twig:Button id="next-round" class="btn btn-primary" type="button">Next Round</twig:Button>
+					<twig:Button id="next-round" class="btn btn-primary" type="button" data-action="room#nextRound">Next Round</twig:Button>
+					<twig:Button id="finish-session" class="btn btn-secondary" type="button" data-action="room#finishSession">Finish Session</twig:Button>
 				</twig:Card:Footer>
 			</twig:Card>
 		</div>

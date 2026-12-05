@@ -2,6 +2,10 @@
 	<ul class="round-list-box">
 		{% for round in computed.getRounds() %}
 			<li class="round-list-item">
+                <span class="round-active">
+                    {{ round.isActive ? '📍' : '' }}
+                </span>
+
                 <span class="round-content">
                     {% if round.name != null %}
 						{{ round.name }}

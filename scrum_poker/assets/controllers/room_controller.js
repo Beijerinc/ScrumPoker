@@ -67,11 +67,33 @@ export default class extends Controller {
 				estimateComponent.set('theme', data.theme);
 				await estimateComponent.render();
 				break;
+			case "session_finished":
+				const roomCode = getRoomCode();
+				window.location.href = `/results/${roomCode}`;
+				break;
 		}
 	}
 
 	async changeTheme(e) {
 		const roomCode = getRoomCode();
 		await post(`/api/room/${roomCode}/broadcast-theme-changed`, { theme: e.target.id, });
+	}
+
+	async nextRound() {
+		const roomCode = getRoomCode();
+		await post(`/api/room/${roomCode}/next-round`);
+	}
+
+	async finishSession() {
+		const roomCode = getRoomCode();
+		const result = await post(`/api/room/${roomCode}/validate-finish-session`);
+
+		if (!result.isValid) {
+			// TODO: Should be a dialog.
+			showWarning(result.errorMessage);
+			return;
+		}
+	
+		await post(`/api/room/${roomCode}/finish-session`);
 	}
 }

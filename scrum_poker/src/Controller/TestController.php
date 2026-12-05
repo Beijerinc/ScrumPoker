@@ -51,6 +51,7 @@ class TestController extends AbstractController
 		$round1 = new Round();
 		$round1->setNr(1);
 		$round1->setRoomCode($roomCode);
+		$round1->setIsActive(true);
 		$round2 = new Round();
 		$round2->setNr(2);
 		$round2->setRoomCode($roomCode);

@@ -1,0 +1,1 @@
+In Symfony project, execute: php bin/console doctrine:migrations:migrate

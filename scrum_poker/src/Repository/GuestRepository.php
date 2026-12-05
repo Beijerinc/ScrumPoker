@@ -45,7 +45,7 @@ class GuestRepository extends ServiceEntityRepository
 			select('x.id')->
     		setMaxResults(1)->
 			getQuery()->
-			getOneOrNullResult();
+			getOneOrNullResult(Query::HYDRATE_SINGLE_SCALAR);
 
 		return $result !== null;
 	}

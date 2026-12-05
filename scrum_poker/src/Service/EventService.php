@@ -61,4 +61,16 @@ class EventService
 
 		$this->hub->publish($update);
 	}
+
+	public function broadcastSessionFinished(string $roomCode)
+	{
+		$update = new Update(
+			'Room/'.$roomCode,
+			json_encode([
+				'event' => 'session_finished',
+			])
+		);
+
+		$this->hub->publish($update);
+	}
 }

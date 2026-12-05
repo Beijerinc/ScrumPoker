@@ -24,7 +24,7 @@ final class Version20261127105622 extends AbstractMigration
 
         $this->addSql('CREATE TABLE room (code VARCHAR(8) NOT NULL, created_on DATETIME NOT NULL, accessed_on DATETIME NOT NULL, PRIMARY KEY (code)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
         $this->addSql('CREATE TABLE guest (id INT AUTO_INCREMENT NOT NULL, room_code VARCHAR(8) DEFAULT NULL, name VARCHAR(100) NOT NULL, icon VARCHAR(32) CHARACTER SET utf8mb4 DEFAULT NULL COLLATE `utf8mb4_unicode_ci`, is_host TINYINT NOT NULL, active_on DATETIME NOT NULL, PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
-        $this->addSql('CREATE TABLE round (id INT AUTO_INCREMENT NOT NULL, room_code VARCHAR(8) DEFAULT NULL, nr SMALLINT NOT NULL, name VARCHAR(100) DEFAULT NULL, estimates JSON DEFAULT NULL, PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
+        $this->addSql('CREATE TABLE round (id INT AUTO_INCREMENT NOT NULL, room_code VARCHAR(8) DEFAULT NULL, nr SMALLINT NOT NULL, name VARCHAR(100) DEFAULT NULL, is_active TINYINT NOT NULL, estimates JSON DEFAULT NULL, PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci`');
     }
 
     public function down(Schema $schema): void
