@@ -24,6 +24,83 @@ class RoundRepository extends ServiceEntityRepository
 			getResult();
 	}
 
+	public function saveEstimateOnActiveRound(string $roomCode, string $estimateValue, string $username, string $userIcon): void
+	{
+		$activeRound = $this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.isActive = :is_active')->
+			setParameter('is_active', true)->
+			orderBy('x.nr', 'ASC')->
+			setMaxResults(1)->
+			getQuery()->
+			getOneOrNullResult();
+
+		if ($activeRound === null) {
+			return;
+		}
+
+		$estimates = $activeRound->getEstimates() ?? [];
+		$found = false;
+
+		foreach ($estimates as $index => $estimate) {
+			if (($estimates[$index]['guest']['name'] ?? null) === $username) {
+				$estimates[$index]['guest']['icon'] = $userIcon;
+				$estimates[$index]['value'] = $estimateValue;
+				$found = true;
+				break;
+			}
+		}
+
+		if (!$found) {
+			$estimates[] = [
+				'guest' => [
+					'name' => $username,
+					'icon' => $userIcon,
+				],
+				'value' => $estimateValue,
+			];
+		}
+
+		$activeRound->setEstimates($estimates);
+	}
+
+	public function saveConsensusEstimateOnActiveRound(string $roomCode, string $estimateValue): void
+	{
+		$activeRound = $this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.isActive = :is_active')->
+			setParameter('is_active', true)->
+			orderBy('x.nr', 'ASC')->
+			setMaxResults(1)->
+			getQuery()->
+			getOneOrNullResult();
+
+		if ($activeRound === null) {
+			return;
+		}
+
+		$estimates = $activeRound->getEstimates() ?? [];
+		$found = false;
+
+		foreach ($estimates as $index => $estimate) {
+			if (($estimates[$index]['value'] ?? null) !== null) {
+				$estimates[$index]['value'] = $estimateValue;
+				$found = true;
+				break;
+			}
+		}
+
+		if (!$found) {
+			$estimates[] = [
+				'value' => $estimateValue,
+			];
+		}
+
+		$activeRound->setEstimates($estimates);
+	}
+
 	public function ensureNextRound(string $roomCode): ?Round
 	{
 		$activeRoundNr = $this->createQueryBuilder('x')->

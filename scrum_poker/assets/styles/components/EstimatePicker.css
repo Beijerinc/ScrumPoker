@@ -5,7 +5,12 @@
     gap: 0.5rem;
 }
 
-.estimate-card {
+.estimate-card:not(.border-primary) {
+    margin: 4px;
+}
+
+.estimate-card.border-primary {
+	--bs-border-width: 5px;
 }
 
 .estimate-body {

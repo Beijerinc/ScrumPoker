@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Guest;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 
 class GuestRepository extends ServiceEntityRepository

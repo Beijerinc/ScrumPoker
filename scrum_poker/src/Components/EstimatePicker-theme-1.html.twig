@@ -1,74 +1,76 @@
-<div class="estimate-list" {{ attributes }}>
-	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
-			<twig:Card:Text class="estimate-corner-icon left">☕</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon left">☕</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon right">☕</twig:Card:Text>
-			<twig:Card:Text class="estimate-corner-icon right">☕</twig:Card:Text>
-		</twig:Card:Body>
-	</twig:Card>
-	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
-			<twig:Card:Text class="estimate-corner-icon left">1</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon left">1</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon right">1</twig:Card:Text>
-			<twig:Card:Text class="estimate-corner-icon right">1</twig:Card:Text>
-		</twig:Card:Body>
-	</twig:Card>
-	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
-			<twig:Card:Text class="estimate-corner-icon left">2</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon left">2</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon right">2</twig:Card:Text>
-			<twig:Card:Text class="estimate-corner-icon right">2</twig:Card:Text>
-		</twig:Card:Body>
-	</twig:Card>
-	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
-			<twig:Card:Text class="estimate-corner-icon left">🥪</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon left">🥪</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon right">🥪</twig:Card:Text>
-			<twig:Card:Text class="estimate-corner-icon right">🥪</twig:Card:Text>
-		</twig:Card:Body>
-	</twig:Card>
-	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
-			<twig:Card:Text class="estimate-corner-icon left">🚗</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon left">🚘</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon right">🚘</twig:Card:Text>
-			<twig:Card:Text class="estimate-corner-icon right">🚗</twig:Card:Text>
-		</twig:Card:Body>
-	</twig:Card>
-	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
-			<twig:Card:Text class="estimate-corner-icon left">2d</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon left">2d</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon right">2d</twig:Card:Text>
-			<twig:Card:Text class="estimate-corner-icon right">2d</twig:Card:Text>
-		</twig:Card:Body>
-	</twig:Card>
-	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
-			<twig:Card:Text class="estimate-corner-icon left">🍺</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon left">🍻</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon right">🍻</twig:Card:Text>
-			<twig:Card:Text class="estimate-corner-icon right">🍺</twig:Card:Text>
-		</twig:Card:Body>
-	</twig:Card>
-	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
-			<twig:Card:Text class="estimate-corner-icon left">🏃‍♂️</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon left">🏃‍♂️</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon right">🏃‍♂️</twig:Card:Text>
-			<twig:Card:Text class="estimate-corner-icon right">🏃‍♂️</twig:Card:Text>
-		</twig:Card:Body>
-	</twig:Card>
-	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
-			<twig:Card:Text class="estimate-corner-icon left">🐲</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon left">🐉</twig:Card:Text>
-			<twig:Card:Text class="estimate-main-icon right">🐉</twig:Card:Text>
-			<twig:Card:Text class="estimate-corner-icon right">🐲</twig:Card:Text>
-		</twig:Card:Body>
-	</twig:Card>
+<div id="estimate-picker" {{ attributes }}>
+	<div class="estimate-list" data-controller="estimate">
+		<twig:Card class="estimate-card {{ selectedEstimate == '☕' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="☕">
+			<twig:Card:Body class="estimate-body">
+				<twig:Card:Text class="estimate-corner-icon left">☕</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon left">☕</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon right">☕</twig:Card:Text>
+				<twig:Card:Text class="estimate-corner-icon right">☕</twig:Card:Text>
+			</twig:Card:Body>
+		</twig:Card>
+		<twig:Card class="estimate-card {{ selectedEstimate == '1h' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="1h">
+			<twig:Card:Body class="estimate-body">
+				<twig:Card:Text class="estimate-corner-icon left">1h</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon left">1h</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon right">1h</twig:Card:Text>
+				<twig:Card:Text class="estimate-corner-icon right">1h</twig:Card:Text>
+			</twig:Card:Body>
+		</twig:Card>
+		<twig:Card class="estimate-card {{ selectedEstimate == '2h' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="2h">
+			<twig:Card:Body class="estimate-body">
+				<twig:Card:Text class="estimate-corner-icon left">2h</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon left">2h</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon right">2h</twig:Card:Text>
+				<twig:Card:Text class="estimate-corner-icon right">2h</twig:Card:Text>
+			</twig:Card:Body>
+		</twig:Card>
+		<twig:Card class="estimate-card {{ selectedEstimate == '🥪' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="🥪">
+			<twig:Card:Body class="estimate-body">
+				<twig:Card:Text class="estimate-corner-icon left">🥪</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon left">🥪</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon right">🥪</twig:Card:Text>
+				<twig:Card:Text class="estimate-corner-icon right">🥪</twig:Card:Text>
+			</twig:Card:Body>
+		</twig:Card>
+		<twig:Card class="estimate-card {{ selectedEstimate == '🚗' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="🚗">
+			<twig:Card:Body class="estimate-body">
+				<twig:Card:Text class="estimate-corner-icon left">🚗</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon left">🚘</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon right">🚘</twig:Card:Text>
+				<twig:Card:Text class="estimate-corner-icon right">🚗</twig:Card:Text>
+			</twig:Card:Body>
+		</twig:Card>
+		<twig:Card class="estimate-card {{ selectedEstimate == '2d' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="2d">
+			<twig:Card:Body class="estimate-body">
+				<twig:Card:Text class="estimate-corner-icon left">2d</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon left">2d</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon right">2d</twig:Card:Text>
+				<twig:Card:Text class="estimate-corner-icon right">2d</twig:Card:Text>
+			</twig:Card:Body>
+		</twig:Card>
+		<twig:Card class="estimate-card {{ selectedEstimate == '🍻' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="🍻">
+			<twig:Card:Body class="estimate-body">
+				<twig:Card:Text class="estimate-corner-icon left">🍺</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon left">🍻</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon right">🍻</twig:Card:Text>
+				<twig:Card:Text class="estimate-corner-icon right">🍺</twig:Card:Text>
+			</twig:Card:Body>
+		</twig:Card>
+		<twig:Card class="estimate-card {{ selectedEstimate == '🏃‍♂️' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="🏃‍♂️">
+			<twig:Card:Body class="estimate-body">
+				<twig:Card:Text class="estimate-corner-icon left">🏃‍♂️</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon left">🏃‍♂️</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon right">🏃‍♂️</twig:Card:Text>
+				<twig:Card:Text class="estimate-corner-icon right">🏃‍♂️</twig:Card:Text>
+			</twig:Card:Body>
+		</twig:Card>
+		<twig:Card class="estimate-card {{ selectedEstimate == '🐉' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="🐉">
+			<twig:Card:Body class="estimate-body">
+				<twig:Card:Text class="estimate-corner-icon left">🐲</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon left">🐉</twig:Card:Text>
+				<twig:Card:Text class="estimate-main-icon right">🐉</twig:Card:Text>
+				<twig:Card:Text class="estimate-corner-icon right">🐲</twig:Card:Text>
+			</twig:Card:Body>
+		</twig:Card>
+	</div>
 </div>

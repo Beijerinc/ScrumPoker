@@ -2,8 +2,10 @@
 
 namespace App\Components;
 
-use App\Repository\RoundRepository;
+use App\Service\RoundService;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
+use Symfony\UX\LiveComponent\Attribute\LiveAction;
+use Symfony\UX\LiveComponent\Attribute\LiveArg;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 use Symfony\UX\TwigComponent\Attribute\FromMethod;
@@ -16,10 +18,14 @@ class EstimatePicker
     #[LiveProp(writable: true)]
 	public string $theme = 'theme-1';
 
+	#[LiveProp(writable: true)]
+	public ?string $selectedEstimate = null;
+
     #[LiveProp(writable: true)]
 	public bool $isRoundOver = false;
 
-	public function __construct(private RoundRepository $roundRepository)
+	public function __construct(
+		private RoundService $roundService)
 	{
 	}
 
@@ -39,4 +45,11 @@ class EstimatePicker
 				return 'EstimatePicker-theme-3.html.twig';
 		}
     }
+
+	#[LiveAction]
+	public function selected(#[LiveArg] string $value, #[LiveArg] string $roomCode, #[LiveArg] string $username, #[LiveArg] string $userIcon): void
+	{
+		$this->roundService->saveEstimateOnActiveRound($roomCode, $value, $username, $userIcon);
+		$this->selectedEstimate = $value;
+	}
 }
