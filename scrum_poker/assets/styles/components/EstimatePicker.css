@@ -1,12 +1,12 @@
 .estimate-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: 0.5rem;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	grid-template-rows: repeat(3, 1fr);
+	gap: 0.5rem;
 }
 
 .estimate-card:not(.border-primary) {
-    margin: 4px;
+	margin: 4px;
 }
 
 .estimate-card.border-primary {
@@ -14,59 +14,66 @@
 }
 
 .estimate-body {
-    display: grid;
-    justify-content: center;
+	display: grid;
 }
 
 .estimate-body p {
-	margin: 0px;
+	/* margin: 0px; */
 }
 
 .estimate-corner-icon {
 	display: flex;
 	font-size: 2rem;
-    grid-area: 1 / 1;
+	grid-area: 1 / 1;
 }
 
 .estimate-corner-icon.right {
-    transform: rotate(180deg);
+	transform: rotate(180deg);
 }
 
 .estimate-main-icon {
 	font-size: 10rem;
 	overflow: hidden;
-    white-space: nowrap;
-    grid-area: 1 / 1;
+	white-space: nowrap;
+	grid-area: 1 / 1;
+	text-align: center;
+	width: 100%;
 }
 
 .estimate-main-icon.left {
-    clip-path: inset(0 50% 0 0);
+	clip-path: inset(0 50% 0 0);
 }
 
 .estimate-main-icon.right {
-    clip-path: inset(0 50% 0 0);
-    direction: rtl;
-    /* transform: scaleY(-1); */
-    transform: rotate(180deg);
+	clip-path: inset(0 50% 0 0);
+	direction: rtl;
+	transform: rotate(180deg);
 }
 
 .estimate-footer {
-    display: flex;
-    align-items: center;
+	align-items: center;
+}
+
+.estimate-footer.card-footer {
+	border-top-width: 1px;
+}
+
+.estimate-footer-title {
+	text-align: center;
 }
 
 .estimate-guest-name {
 	display: inline-flex;
-    flex: 1 1 0;
-    min-width: 0;
+	flex: 1 1 0;
+	min-width: 0;
 	margin-bottom: 0px;
 }
 
 .estimate-guest-icon {
 	display: inline-flex;
-    flex: 0 0 24px;
-    flex-shrink: 0;
-    text-align: center;
+	flex: 0 0 24px;
+	flex-shrink: 0;
+	text-align: center;
 	margin-left: 5px;
 	margin-right: 5px;
 }

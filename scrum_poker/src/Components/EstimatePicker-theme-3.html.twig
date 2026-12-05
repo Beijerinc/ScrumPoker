@@ -1,34 +1,34 @@
 <div class="estimate-list" {{ attributes }}>
 	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
+		<twig:Card:Body class="estimate-body {{ selectedEstimate == 'XS' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="XS">
 			<twig:Card:Text class="estimate-corner-icon left">XS</twig:Card:Text>
 			<twig:Card:Text class="estimate-main-icon">XS</twig:Card:Text>
 			<twig:Card:Text class="estimate-corner-icon right">XS</twig:Card:Text>
 		</twig:Card:Body>
 	</twig:Card>
 	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
+		<twig:Card:Body class="estimate-body {{ selectedEstimate == 'S' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="S">
 			<twig:Card:Text class="estimate-corner-icon left">S</twig:Card:Text>
 			<twig:Card:Text class="estimate-main-icon">S</twig:Card:Text>
 			<twig:Card:Text class="estimate-corner-icon right">S</twig:Card:Text>
 		</twig:Card:Body>
 	</twig:Card>
 	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
+		<twig:Card:Body class="estimate-body {{ selectedEstimate == 'M' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="M">
 			<twig:Card:Text class="estimate-corner-icon left">M</twig:Card:Text>
 			<twig:Card:Text class="estimate-main-icon">M</twig:Card:Text>
 			<twig:Card:Text class="estimate-corner-icon right">M</twig:Card:Text>
 		</twig:Card:Body>
 	</twig:Card>
 	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
+		<twig:Card:Body class="estimate-body {{ selectedEstimate == 'L' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="L">
 			<twig:Card:Text class="estimate-corner-icon left">L</twig:Card:Text>
 			<twig:Card:Text class="estimate-main-icon">L</twig:Card:Text>
 			<twig:Card:Text class="estimate-corner-icon right">L</twig:Card:Text>
 		</twig:Card:Body>
 	</twig:Card>
 	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
+		<twig:Card:Body class="estimate-body {{ selectedEstimate == 'XL' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="XL">
 			<twig:Card:Text class="estimate-corner-icon left">XL</twig:Card:Text>
 			<twig:Card:Text class="estimate-main-icon">XL</twig:Card:Text>
 			<twig:Card:Text class="estimate-corner-icon right">XL</twig:Card:Text>

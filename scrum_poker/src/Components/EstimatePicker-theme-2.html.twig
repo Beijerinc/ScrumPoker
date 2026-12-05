@@ -1,65 +1,92 @@
 <div class="estimate-list" {{ attributes }}>
 	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
+		<twig:Card:Body class="estimate-body {{ selectedEstimate == '☕' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="☕">
 			<twig:Card:Text class="estimate-corner-icon left">☕</twig:Card:Text>
 			<twig:Card:Text class="estimate-main-icon">☕</twig:Card:Text>
 			<twig:Card:Text class="estimate-corner-icon right">☕</twig:Card:Text>
 		</twig:Card:Body>
+		<twig:Card:Footer class="estimate-footer">
+			<twig:Card:Text class="estimate-footer-title">Very Easy</twig:Card:Text>
+		</twig:Card:Footer>
 	</twig:Card>
 	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
+		<twig:Card:Body class="estimate-body {{ selectedEstimate == '1h' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="1h">
 			<twig:Card:Text class="estimate-corner-icon left">1h</twig:Card:Text>
 			<twig:Card:Text class="estimate-main-icon">1h</twig:Card:Text>
 			<twig:Card:Text class="estimate-corner-icon right">1h</twig:Card:Text>
 		</twig:Card:Body>
+		<twig:Card:Footer class="estimate-footer">
+			<twig:Card:Text class="estimate-footer-title">One Hour</twig:Card:Text>
+		</twig:Card:Footer>
 	</twig:Card>
 	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
+		<twig:Card:Body class="estimate-body {{ selectedEstimate == '2h' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="2h">
 			<twig:Card:Text class="estimate-corner-icon left">2h</twig:Card:Text>
 			<twig:Card:Text class="estimate-main-icon">2h</twig:Card:Text>
 			<twig:Card:Text class="estimate-corner-icon right">2h</twig:Card:Text>
 		</twig:Card:Body>
+		<twig:Card:Footer class="estimate-footer">
+			<twig:Card:Text class="estimate-footer-title">Two Hours</twig:Card:Text>
+		</twig:Card:Footer>
 	</twig:Card>
 	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
+		<twig:Card:Body class="estimate-body {{ selectedEstimate == '4h' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="4h">
 			<twig:Card:Text class="estimate-corner-icon left">4h</twig:Card:Text>
 			<twig:Card:Text class="estimate-main-icon">4h</twig:Card:Text>
 			<twig:Card:Text class="estimate-corner-icon right">4h</twig:Card:Text>
 		</twig:Card:Body>
+		<twig:Card:Footer class="estimate-footer">
+			<twig:Card:Text class="estimate-footer-title">Four Hours</twig:Card:Text>
+		</twig:Card:Footer>
 	</twig:Card>
 	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
+		<twig:Card:Body class="estimate-body {{ selectedEstimate == '1d' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="1d">
 			<twig:Card:Text class="estimate-corner-icon left">1d</twig:Card:Text>
 			<twig:Card:Text class="estimate-main-icon">1d</twig:Card:Text>
 			<twig:Card:Text class="estimate-corner-icon right">1d</twig:Card:Text>
 		</twig:Card:Body>
+		<twig:Card:Footer class="estimate-footer">
+			<twig:Card:Text class="estimate-footer-title">One Day</twig:Card:Text>
+		</twig:Card:Footer>
 	</twig:Card>
 	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
+		<twig:Card:Body class="estimate-body {{ selectedEstimate == '2d' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="2d">
 			<twig:Card:Text class="estimate-corner-icon left">2d</twig:Card:Text>
 			<twig:Card:Text class="estimate-main-icon">2d</twig:Card:Text>
 			<twig:Card:Text class="estimate-corner-icon right">2d</twig:Card:Text>
 		</twig:Card:Body>
+		<twig:Card:Footer class="estimate-footer">
+			<twig:Card:Text class="estimate-footer-title">Two Days</twig:Card:Text>
+		</twig:Card:Footer>
 	</twig:Card>
 	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
+		<twig:Card:Body class="estimate-body {{ selectedEstimate == '1w' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="1w">
 			<twig:Card:Text class="estimate-corner-icon left">1w</twig:Card:Text>
 			<twig:Card:Text class="estimate-main-icon">1w</twig:Card:Text>
 			<twig:Card:Text class="estimate-corner-icon right">1w</twig:Card:Text>
 		</twig:Card:Body>
+		<twig:Card:Footer class="estimate-footer">
+			<twig:Card:Text class="estimate-footer-title">One Week</twig:Card:Text>
+		</twig:Card:Footer>
 	</twig:Card>
 	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
+		<twig:Card:Body class="estimate-body {{ selectedEstimate == '2w' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="2w">
 			<twig:Card:Text class="estimate-corner-icon left">2w</twig:Card:Text>
 			<twig:Card:Text class="estimate-main-icon">2w</twig:Card:Text>
 			<twig:Card:Text class="estimate-corner-icon right">2w</twig:Card:Text>
 		</twig:Card:Body>
+		<twig:Card:Footer class="estimate-footer">
+			<twig:Card:Text class="estimate-footer-title">Two Weeks</twig:Card:Text>
+		</twig:Card:Footer>
 	</twig:Card>
 	<twig:Card class="estimate-card">
-		<twig:Card:Body class="estimate-body">
+		<twig:Card:Body class="estimate-body {{ selectedEstimate == '🐉' ? 'border-primary' : '' }}" data-action="click->estimate#select" data-value-param="🐉">
 			<twig:Card:Text class="estimate-corner-icon left">🐲</twig:Card:Text>
 			<twig:Card:Text class="estimate-main-icon">🐉</twig:Card:Text>
 			<twig:Card:Text class="estimate-corner-icon right">🐲</twig:Card:Text>
 		</twig:Card:Body>
+		<twig:Card:Footer class="estimate-footer">
+			<twig:Card:Text class="estimate-footer-title">Very Difficult</twig:Card:Text>
+		</twig:Card:Footer>
 	</twig:Card>
 </div>
