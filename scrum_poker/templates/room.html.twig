@@ -56,7 +56,7 @@
 			<twig:Card>
 				<twig:Card:Header class="layout-rounds-header">
 					<span>Rounds</span>
-					<twig:Button id="add-rounds" class="btn btn-secondary" type="button">➕</twig:Button>
+					<twig:Button id="add-rounds" class="btn btn-secondary" type="button" data-action="room#showAddRounds">➕</twig:Button>
 				</twig:Card:Header>
 				<twig:Card:Body class="layout-rounds-body">
 					<twig:RoundList id="round-list" roomCode="{{ roomCode }}" />
@@ -67,5 +67,18 @@
 				</twig:Card:Footer>
 			</twig:Card>
 		</div>
+
+		<twig:Modal id="add-rounds-modal" backdrop="static" :keyboard="false" centered>
+			<twig:Modal:Header>
+				<twig:Modal:Title>Add and Describe Rounds</twig:Modal:Title>
+			</twig:Modal:Header>
+			<twig:Modal:Body>
+				<p>Add a list of BLI's or other names by which to identify estimations for each round.</p>
+				<textarea id="round-names" class="form-control round-names"></textarea>
+			</twig:Modal:Body>
+			<twig:Modal:Footer>
+				<button type="button" class="btn btn-primary" data-bs-dismiss="modal" data-action="room#saveRounds">Save</button>
+			</twig:Modal:Footer>
+		</twig:Modal>
 	</div>
 {% endblock %}

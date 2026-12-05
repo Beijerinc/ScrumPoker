@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Round;
+use App\Model\CreateOrDeleteRoundsModel;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
@@ -115,6 +116,74 @@ class RoundRepository extends ServiceEntityRepository
 		}
 
 		$activeRound->setEstimates($estimates);
+	}
+
+	public function getFutureRoundNames(string $roomCode): array
+	{
+		$activeRoundNr = $this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.isActive = :is_active')->
+			setParameter('is_active', true)->
+			select('x.nr')->
+			setMaxResults(1)->
+			getQuery()->
+			getOneOrNullResult(Query::HYDRATE_SINGLE_SCALAR) ?? 0;
+		$futureRoundNames = $this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.nr >= :round_nr')->
+			setParameter('round_nr', $activeRoundNr)->
+			orderBy('x.nr', 'ASC')->
+			select("CASE WHEN x.name IS NULL OR x.name = '' THEN CONCAT('Round ', x.nr) ELSE x.name END AS name")->
+			getQuery()->
+			getResult(Query::HYDRATE_SCALAR_COLUMN);
+
+		return $futureRoundNames;
+	}
+
+	public function createOrRenameRounds(string $roomCode, array $roundNames): CreateOrDeleteRoundsModel
+	{
+		$activeRoundNr = $this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.isActive = :is_active')->
+			setParameter('is_active', true)->
+			select('x.nr')->
+			setMaxResults(1)->
+			getQuery()->
+			getOneOrNullResult(Query::HYDRATE_SINGLE_SCALAR) ?? 0;
+		$futureRounds = $this->createQueryBuilder('x')->
+			andWhere('x.roomCode = :room_code')->
+			setParameter('room_code', $roomCode)->
+			andWhere('x.nr >= :round_nr')->
+			setParameter('round_nr', $activeRoundNr)->
+			orderBy('x.nr', 'ASC')->
+			getQuery()->
+			getResult();
+
+		$result = new CreateOrDeleteRoundsModel();
+
+		for ($index = 0; $index < count($roundNames) || $index < count($futureRounds); $index++)
+		{
+			if ($index >= count($roundNames)) {
+				$result->deletedRounds[] = $futureRounds[$index];
+				continue;
+			}
+
+			if ($futureRounds[$index] ?? null) {
+				$futureRounds[$index]->setName($roundNames[$index]);
+			} else {
+				$newRound = new Round();
+				$newRound->setRoomCode($roomCode);
+				$newRound->setNr($activeRoundNr + $index + 1);
+				$newRound->setName($roundNames[$index]);
+
+				$result->createdRounds[] = $newRound;
+			}
+		}
+
+		return $result;
 	}
 
 	public function ensureNextRound(string $roomCode): ?Round

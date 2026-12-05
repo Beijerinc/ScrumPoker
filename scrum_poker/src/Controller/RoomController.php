@@ -2,6 +2,7 @@
 namespace App\Controller;
 
 use App\Model\FinishValidationResult;
+use App\Model\RoundDescriptionModel;
 use App\Model\ThemeModel;
 use App\Model\TimerModel;
 use App\Repository\RoomRepository;
@@ -52,6 +53,39 @@ class RoomController extends AbstractController
 		$this->roomRepository->changeRoomTheme($roomCode, $themeModel->theme);
 		$this->roomRepository->markRoomAsActive($roomCode);
 		$this->eventService->broadcastThemeChanged($roomCode, $themeModel);
+		return new Response('', Response::HTTP_OK);
+	}
+
+	#[Route('/{roomCode}/get-future-rounds', name: 'get-future-rounds')]
+	public function getFutureRounds(string $roomCode): Response
+	{
+		$futureRoundNames = $this->roundRepository->getFutureRoundNames($roomCode);
+		return new Response($this->serializer->serialize($futureRoundNames, 'json'));
+	}
+
+	#[Route('/{roomCode}/save-rounds', name: 'save-rounds')]
+	public function saveRounds(string $roomCode, #[MapRequestPayload] RoundDescriptionModel $roundDescriptionModel): Response
+	{
+		// Split round names on everything we can think of. Commas, semicolons, spaces, tabs, newlines. Makes it easier to
+		// dump data from another source such as Excel.
+		$rounds = $roundDescriptionModel->rounds ?? '';
+		$roundNames = array_filter(array_map('trim', preg_split('/[,;\n\r\t]+/', $rounds)));
+
+		$result = $this->roundRepository->createOrRenameRounds($roomCode, $roundNames);
+
+		foreach ($result->createdRounds as $round) {
+			$this->entityManager->persist($round);
+		}
+
+		foreach ($result->deletedRounds as $round) {
+			$this->entityManager->remove($round);
+		}
+
+		$this->entityManager->flush();
+
+		$this->roomRepository->markRoomAsActive($roomCode);
+		$this->eventService->broadcastRoundsChanged($roomCode);
+
 		return new Response('', Response::HTTP_OK);
 	}
 

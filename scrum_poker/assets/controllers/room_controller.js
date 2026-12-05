@@ -1,6 +1,7 @@
 import { Controller } from '@hotwired/stimulus';
 import { getUsername, getUserIcon, setUserIcon, getRoomCode, post, showWarning, showError } from '../app.js';
 import { getComponent } from '@symfony/ux-live-component';
+import { Modal } from 'bootstrap';
 
 export default class extends Controller {
     static targets = [];
@@ -74,6 +75,22 @@ export default class extends Controller {
 	async changeTheme(e) {
 		const roomCode = getRoomCode();
 		await post(`/api/room/${roomCode}/theme`, { theme: e.target.id, });
+	}
+
+	async showAddRounds() {
+		const roomCode = getRoomCode();
+		const roundNames = await post(`/api/room/${roomCode}/get-future-rounds`);
+
+		document.querySelector('#round-names').value = roundNames.join("\n");
+
+   		const modalElement = document.getElementById('add-rounds-modal');
+		const modal = Modal.getOrCreateInstance(modalElement);
+		modal.show();
+	}
+
+	async saveRounds() {
+		const roomCode = getRoomCode();
+		await post(`/api/room/${roomCode}/save-rounds`, { rounds: document.querySelector('#round-names').value });
 	}
 
 	async nextRound() {

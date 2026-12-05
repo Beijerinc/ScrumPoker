@@ -41,6 +41,6 @@ Todo:
  v Think of emoji's for Theme-1's 1h, 2h and 2d estimates.
  v Only the host is allowed to swap themes because this can be destructive to how estimation occurs.
  v Fix room start: do you need to press Next first before starting estimation (show visually by hiding the ability to estimate) or should you auto-add one?
- * Add ability to describe rounds with e.g. BLI numbers or something using the add button. How to handle pre-added rounds or already closed rounds?
+ v Add ability to describe rounds with e.g. BLI numbers or something using the add button. How to handle pre-added rounds or already closed rounds?
  * The host should be able to select a consensus estimation after a round is over (before pressing Next).
  * Do better on styling :'( => Fix general layout and apply an overal theme.
