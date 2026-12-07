@@ -28,19 +28,3 @@ Screens:
  * Join/Host - Should be 1 screen that allows both, requires providing a name.
  * Session - Should have 3 vertical bars, middle one being bigger. The left bar shows joined clients, the middle bar shows available options or chosen options, the right bar shows backlog items and progression.
  * Results - Should have 1 content block without scrollbar that shows in horizontal rows each backlog item along with what every client estimated, and what the consensus estimation was.
-
-Todo:
- v Record which round is the current round. When pressing next on last round, just create another one on server, make it current, update rounds on all clients.
- v Make estimate cards selectable and push selection to server on current round.
- v Make the timer end cause a refresh of the EstimatePicker with end result of estimates. Each estimate should have a name assigned to it so you know who estimated what.
- v Fix host timer running fast. Maybe loop it through the broadcast system after all...
- v Add finish button that leads to the results page.
- v Fill out the result page.
- v Make guest emoji settable and update across all clients.
- v Fix styling of the estimation cards. Only Theme-1 was fixed to work with the 'result view'.
- v Think of emoji's for Theme-1's 1h, 2h and 2d estimates.
- v Only the host is allowed to swap themes because this can be destructive to how estimation occurs.
- v Fix room start: do you need to press Next first before starting estimation (show visually by hiding the ability to estimate) or should you auto-add one?
- v Add ability to describe rounds with e.g. BLI numbers or something using the add button. How to handle pre-added rounds or already closed rounds?
- v The host should be able to select a consensus estimation after a round is over (before pressing Next).
- v Do better on styling :'( => Fix general layout and apply an overal theme.
