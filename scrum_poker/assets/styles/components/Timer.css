@@ -19,6 +19,9 @@
     align-items: center;
     justify-content: center;
     pointer-events: auto;
+    display: flex;
+    gap: 0.5rem;
+    font-size: 4em;
 }
 
 .timer-button-stop {

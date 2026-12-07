@@ -4,10 +4,10 @@
 			<div class="timer-buttons">
 				<twig:Button class="timer-button-start" outline
 							 style="visibility: {{ timeRemaining is same as(0) or timeRemaining is null ? 'visible' : 'hidden' }}"
-							 data-timer-target="startButton" data-action="timer#start">▶</twig:Button>
+							 data-timer-target="startButton" data-action="timer#start"><i class="bi bi-play-fill"></i></twig:Button>
 				<twig:Button class="timer-button-stop" style="visibility: hidden" outline
 							 style="visibility: {{ timeRemaining is same as(0) or timeRemaining is null ? 'hidden' : 'visible' }}"
-							 data-timer-target="stopButton" data-action="timer#stop">⏹</twig:Button>
+							 data-timer-target="stopButton" data-action="timer#stop"><i class="bi bi-stop-fill"></i></twig:Button>
 			</div>
 		{% endif %}
 

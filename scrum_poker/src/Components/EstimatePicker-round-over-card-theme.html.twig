@@ -3,7 +3,7 @@
 		{% for estimate in estimates %}
 			{% if estimate['guest'] is defined %}
 				{% if app.request.cookies.get('is_host') %}
-					<twig:Card class="estimate-card {{ selectedEstimate == estimate['value'] ? 'border-primary' : '' }}" data-action="click->estimate#selectConsensus" data-value-param="{{ estimate['value'] }}">
+					<twig:Card class="estimate-card {{ selectedEstimate == estimate['value'] ? 'border-light' : '' }}" data-action="click->estimate#selectConsensus" data-value-param="{{ estimate['value'] }}">
 						{{ include('EstimatePicker-round-over-card-theme.partial.html.twig') }}
 					</twig:Card>
 				{% else %}

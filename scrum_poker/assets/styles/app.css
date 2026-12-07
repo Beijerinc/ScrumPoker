@@ -1,8 +1,6 @@
 body {
     min-height: 100%;
 
-    background-color: skyblue;
-
     user-select: none;
     cursor: default;
 }
@@ -14,8 +12,12 @@ input, textarea, [contenteditable="true"] {
 
 *,
 *:after,
-*:before{
+*:before {
 	-webkit-box-sizing: border-box;
 	-moz-box-sizing: border-box;
 	box-sizing: border-box;
+}
+
+.btn {
+	padding: 6px 10px 6px 10px;
 }

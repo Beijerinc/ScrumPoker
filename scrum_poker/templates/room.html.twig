@@ -57,7 +57,7 @@
 				<twig:Card:Header class="layout-rounds-header">
 					<span>Rounds</span>
 					{% if app.request.cookies.get('is_host') %}
-						<twig:Button id="add-rounds" class="btn btn-secondary" type="button" data-action="room#showAddRounds">➕</twig:Button>
+						<twig:Button id="add-rounds" class="btn btn-secondary d-flex align-items-center justify-content-center gap-1" type="button" data-action="room#showAddRounds"><i class="bi bi-pencil-square"></i><span>Edit</span></twig:Button>
 					{% endif %}
 				</twig:Card:Header>
 				<twig:Card:Body class="layout-rounds-body">
@@ -65,8 +65,8 @@
 				</twig:Card:Body>
 				{% if app.request.cookies.get('is_host') %}
 					<twig:Card:Footer class="layout-rounds-footer">
-						<twig:Button id="next-round" class="btn btn-primary" type="button" data-action="room#nextRound">Next Round</twig:Button>
-						<twig:Button id="finish-session" class="btn btn-secondary" type="button" data-action="room#finishSession">Finish Session</twig:Button>
+						<twig:Button id="next-round" class="btn btn-primary d-flex align-items-center justify-content-center gap-1" type="button" data-action="room#nextRound"><i class="bi bi-arrow-return-right"></i><span>Next Round</span></twig:Button>
+						<twig:Button id="finish-session" class="btn btn-secondary d-flex align-items-center justify-content-center gap-1" type="button" data-action="room#finishSession"><i class="bi bi-skip-end-fill"></i><span>Finish Session</span></twig:Button>
 					</twig:Card:Footer>
 				{% endif %}
 			</twig:Card>

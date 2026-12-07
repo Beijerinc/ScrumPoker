@@ -11,7 +11,7 @@
 						sort((a, b) =>
 							(a['guest']|default(null) is null ? 1 : 0) <=> (b['guest']|default(null) is null ? 1 : 0) ?:
 							(a['guest']['name']|default('')|lower <=> b['guest']['name']|default('')|lower)) %}
-						<twig:Card class="estimate-card {{ estimate['guest']|default(null) is null ? 'border-primary' : '' }}">
+						<twig:Card class="estimate-card {{ estimate['guest']|default(null) is null ? 'border-light' : '' }}">
 							<twig:Card:Body class="estimate-body">
 								<twig:Card:Text class="estimate-main-icon">{{ estimate['value'] }}</twig:Card:Text>
 							</twig:Card:Body>

@@ -3,7 +3,9 @@
 		{% for round in computed.getRounds() %}
 			<li class="round-list-item">
                 <span class="round-active">
-                    {{ round.isActive ? '📍' : '' }}
+					{% if round.isActive %}
+						<i class="bi bi-caret-right-fill"></i>
+					{% endif %}
                 </span>
 
                 <span class="round-content">
