@@ -1,18 +1,17 @@
 <div id="estimate-picker" {{ attributes }}>
-	<div class="estimate-list">
+	<div class="estimate-list" data-controller="estimate">
 		{% for estimate in estimates %}
-			<twig:Card class="estimate-card">
-				<twig:Card:Body class="estimate-body">
-					<twig:Card:Text class="estimate-corner-icon left">{{ estimate['value'] }}</twig:Card:Text>
-					<twig:Card:Text class="estimate-main-icon left">{{ estimate['value'] }}</twig:Card:Text>
-					<twig:Card:Text class="estimate-main-icon right">{{ estimate['value'] }}</twig:Card:Text>
-					<twig:Card:Text class="estimate-corner-icon right">{{ estimate['value'] }}</twig:Card:Text>
-				</twig:Card:Body>
-				<twig:Card:Footer class="estimate-footer">
-					<twig:Card:Text class="estimate-guest-name">{{ estimate['guest']['name'] }}</twig:Card:Text>
-					<twig:Card:Text class="estimate-guest-icon">{{ estimate['guest']['icon'] }}</twig:Card:Text>
-				</twig:Card:Footer>
-			</twig:Card>
+			{% if estimate['guest'] is defined %}
+				{% if app.request.cookies.get('is_host') %}
+					<twig:Card class="estimate-card {{ selectedEstimate == estimate['value'] ? 'border-primary' : '' }}" data-action="click->estimate#selectConsensus" data-value-param="{{ estimate['value'] }}">
+						{{ include('EstimatePicker-round-over-card-theme.partial.html.twig') }}
+					</twig:Card>
+				{% else %}
+					<twig:Card class="estimate-card">
+						{{ include('EstimatePicker-round-over-card-theme.partial.html.twig') }}
+					</twig:Card>
+				{% endif %}
+			{% endif %}
 		{% endfor %}
 	</div>
 </div>

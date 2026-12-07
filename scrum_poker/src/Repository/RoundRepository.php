@@ -102,7 +102,7 @@ class RoundRepository extends ServiceEntityRepository
 		$found = false;
 
 		foreach ($estimates as $index => $estimate) {
-			if (($estimates[$index]['value'] ?? null) !== null) {
+			if (($estimates[$index]['guest']['name'] ?? null) === null) {
 				$estimates[$index]['value'] = $estimateValue;
 				$found = true;
 				break;
@@ -188,21 +188,20 @@ class RoundRepository extends ServiceEntityRepository
 
 	public function ensureNextRound(string $roomCode): ?Round
 	{
-		$activeRoundNr = $this->createQueryBuilder('x')->
+		$activeRound = $this->createQueryBuilder('x')->
 			andWhere('x.roomCode = :room_code')->
 			setParameter('room_code', $roomCode)->
 			andWhere('x.isActive = :is_active')->
 			setParameter('is_active', true)->
-			select('x.nr')->
 			setMaxResults(1)->
 			getQuery()->
-			getOneOrNullResult(Query::HYDRATE_SINGLE_SCALAR) ?? 0;
+			getOneOrNullResult();
 
 		$nextRoundId = $this->createQueryBuilder('x')->
 			andWhere('x.roomCode = :room_code')->
 			setParameter('room_code', $roomCode)->
 			andWhere('x.nr > :nr')->
-			setParameter('nr', $activeRoundNr)->
+			setParameter('nr', $activeRound?->getNr() ?? 0)->
 			orderBy('x.nr', 'ASC')->
 			select('x.id')->
 			setMaxResults(1)->
@@ -213,10 +212,16 @@ class RoundRepository extends ServiceEntityRepository
 			return null;
 		}
 
+		if ($activeRound !== null)
+		{
+			$activeRound->setIsActive(false);
+		}
+
 		$nextRound = new Round();
 		$nextRound->setRoomCode($roomCode);
-		$nextRound->setNr($activeRoundNr + 1);
+		$nextRound->setNr(($activeRound?->getNr() ?? 0) + 1);
 		$nextRound->setIsActive(true);
+
 		return $nextRound;
 	}
 
@@ -291,19 +296,15 @@ class RoundRepository extends ServiceEntityRepository
 
 	public function markAllRoundsInactive(string $roomCode): void
 	{
-		$rounds = $this->createQueryBuilder('x')->
-			andWhere('x.roomCode = :room_code')->
+		$this->createQueryBuilder('x')->
+			update()->
+			set('x.isActive', ':is_active_after')->
+			andWhere('x.code = :room_code')->
 			setParameter('room_code', $roomCode)->
-			orderBy('x.nr', 'ASC')->
+			andWhere('x.isActive = :is_active_before')->
+			setParameter('is_active_before', true)->
+			setParameter('is_active_after', false)->
 			getQuery()->
-			getResult();
-
-		if ($rounds === null) {
-			return;
-		}
-
-		foreach ($rounds as $round) {
-			$round->setIsActive(false);
-		}
+			execute();
 	}
 }

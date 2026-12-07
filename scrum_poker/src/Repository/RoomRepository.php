@@ -14,11 +14,11 @@ class RoomRepository extends ServiceEntityRepository
         parent::__construct($registry, Room::class);
     }
 
-	public function exists(?string $roomCode): bool
+	public function getExistingRoom(?string $roomCode): ?Room
 	{
 		if ($roomCode === null || trim($roomCode) === '')
 		{
-			return false;
+			return null;
 		}
 
 		return $this->createQueryBuilder('x')->
@@ -26,7 +26,23 @@ class RoomRepository extends ServiceEntityRepository
 			setParameter('room_code', $roomCode)->
 			setMaxResults(1)->
 			getQuery()->
-			getOneOrNullResult() != null;
+			getOneOrNullResult();
+	}
+
+	public function getExistingRoomCode(?string $roomCode): ?string
+	{
+		if ($roomCode === null || trim($roomCode) === '')
+		{
+			return null;
+		}
+
+		return $this->createQueryBuilder('x')->
+			andWhere('x.code = :room_code')->
+			setParameter('room_code', $roomCode)->
+			select('x.code')->
+			setMaxResults(1)->
+			getQuery()->
+			getOneOrNullResult(Query::HYDRATE_SINGLE_SCALAR);
 	}
 
 	public function getTheme(string $roomCode): string
@@ -57,6 +73,7 @@ class RoomRepository extends ServiceEntityRepository
 		$now = new \DateTime();
 		$room = new Room();
 		$room->setCode($roomCode);
+		$room->setTheme('theme-1');
 		$room->setCreatedOn($now);
 		$room->setAccessedOn($now);
 

@@ -40,13 +40,13 @@ export default class extends Controller {
 
 				const timerComponent = await getComponent(timerElement);
 				timerComponent.set('timeRemaining', data.timeRemaining);
-				await timerComponent.render();
+				timerComponent.render();
 
-				if (!data.timeRemaining || data.timeRemaining <= 0) {
+				if ((!data.timeRemaining || data.timeRemaining <= 0) && !data.isInterrupted) {
 					const estimateElement = document.querySelector('#estimate-picker');
 					const estimateComponent = await getComponent(estimateElement);
 					estimateComponent.set('isRoundOver', true);
-					await estimateComponent.render();
+					estimateComponent.render();
 				}
 				break;
 			case "guests_changed":
@@ -55,9 +55,24 @@ export default class extends Controller {
 				await guestComponent.render();
 				break;
 			case "rounds_changed":
+				const timerElement2 = document.querySelector('#timer');
+				const timerController = this.application.getControllerForElementAndIdentifier(
+					timerElement2.firstElementChild,
+					'timer'
+				);
+
+				timerController.stop();
+				const timerComponent2 = await getComponent(timerElement2);
+				timerComponent2.render();
+
 				const roundElement = document.querySelector('#round-list');
 				const roundComponent = await getComponent(roundElement);
 				await roundComponent.render();
+
+				const estimateElement2 = document.querySelector('#estimate-picker');
+				const estimateComponent2 = await getComponent(estimateElement2);
+				estimateComponent2.set('isRoundOver', false);
+				estimateComponent2.render();
 				break;
 			case "theme_changed":
 				const estimateElement = document.querySelector('#estimate-picker');

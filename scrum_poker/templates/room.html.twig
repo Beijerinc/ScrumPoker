@@ -56,15 +56,19 @@
 			<twig:Card>
 				<twig:Card:Header class="layout-rounds-header">
 					<span>Rounds</span>
-					<twig:Button id="add-rounds" class="btn btn-secondary" type="button" data-action="room#showAddRounds">➕</twig:Button>
+					{% if app.request.cookies.get('is_host') %}
+						<twig:Button id="add-rounds" class="btn btn-secondary" type="button" data-action="room#showAddRounds">➕</twig:Button>
+					{% endif %}
 				</twig:Card:Header>
 				<twig:Card:Body class="layout-rounds-body">
 					<twig:RoundList id="round-list" roomCode="{{ roomCode }}" />
 				</twig:Card:Body>
-				<twig:Card:Footer class="layout-rounds-footer">
-					<twig:Button id="next-round" class="btn btn-primary" type="button" data-action="room#nextRound">Next Round</twig:Button>
-					<twig:Button id="finish-session" class="btn btn-secondary" type="button" data-action="room#finishSession">Finish Session</twig:Button>
-				</twig:Card:Footer>
+				{% if app.request.cookies.get('is_host') %}
+					<twig:Card:Footer class="layout-rounds-footer">
+						<twig:Button id="next-round" class="btn btn-primary" type="button" data-action="room#nextRound">Next Round</twig:Button>
+						<twig:Button id="finish-session" class="btn btn-secondary" type="button" data-action="room#finishSession">Finish Session</twig:Button>
+					</twig:Card:Footer>
+				{% endif %}
 			</twig:Card>
 		</div>
 

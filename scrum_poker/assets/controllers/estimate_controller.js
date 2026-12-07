@@ -17,4 +17,15 @@ export default class extends Controller {
 			userIcon: getUserIcon(),
 		});
 	}
+
+	async selectConsensus(event) {
+		const value = event.currentTarget.dataset.valueParam;
+
+		const element = document.querySelector('#estimate-picker');
+		const component = await getComponent(element);
+
+		await component.action('selectedConsensus', {
+			value
+		});
+	}
 }

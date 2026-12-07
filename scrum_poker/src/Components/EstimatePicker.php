@@ -22,7 +22,6 @@ class EstimatePicker
     #[LiveProp(writable: true)]
 	public string $theme = 'theme-1';
 
-	#[LiveProp(writable: true)]
 	public ?string $selectedEstimate = null;
 
     #[LiveProp(writable: true)]
@@ -72,7 +71,14 @@ class EstimatePicker
 	#[LiveAction]
 	public function selected(#[LiveArg] string $value, #[LiveArg] string $username, #[LiveArg] string $userIcon): void
 	{
-		$this->roundService->saveEstimateOnActiveRound($this->roomCode, $value, $username, $userIcon);
 		$this->selectedEstimate = $value;
+		$this->roundService->saveEstimateOnActiveRound($this->roomCode, $value, $username, $userIcon);
+	}
+
+	#[LiveAction]
+	public function selectedConsensus(#[LiveArg] string $value): void
+	{
+		$this->selectedEstimate = $value;
+		$this->roundService->saveConsensusEstimateOnActiveRound($this->roomCode, $value);
 	}
 }

@@ -21,18 +21,19 @@ class RoutesController extends AbstractController
 	#[Route('/room/{roomCode}', name: 'room')]
 	public function room(string $roomCode): Response
 	{
-		$theme = $this->roomRepository->getTheme($roomCode);
+		$room = $this->roomRepository->getExistingRoom($roomCode);
 		return $this->render('room.html.twig', [
-			'roomCode' => $roomCode,
-			'theme' => $theme,
+			'roomCode' => $room->getCode(),
+			'theme' => $room->getTheme() ?? 'theme-1',
 		]);
 	}
 
 	#[Route('/results/{roomCode}', name: 'results')]
 	public function results(string $roomCode): Response
 	{
+		$room = $this->roomRepository->getExistingRoom($roomCode);
 		return $this->render('results.html.twig', [
-			'roomCode' => $roomCode,
+			'roomCode' => $room->getCode(),
 		]);
 	}
 }

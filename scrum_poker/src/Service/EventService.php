@@ -19,6 +19,7 @@ class EventService
 			json_encode([
 				'event' => 'timer_updated',
 				'timeRemaining' => $timerModel->timeRemaining,
+				'isInterrupted' => $timerModel->isInterrupted,
 			])
 		);
 

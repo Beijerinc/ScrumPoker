@@ -166,12 +166,14 @@ class LobbyController extends AbstractController
 				throw new Error('The guest must have a name.');
 			}
 
-			if (!$this->roomRepository->exists($model->roomCode))
+			$existingRoomCode = $this->roomRepository->getExistingRoomCode($model->roomCode);
+
+			if ($existingRoomCode === null)
 			{
 				throw new Error('Failed to join this room: it doesn\'t exist.');
 			}
 
-			$result->roomCode = $model->roomCode;
+			$result->roomCode = $existingRoomCode;
 
 			if ($this->guestRepository->existsAndActive($result->roomCode, $result->username))
 			{
@@ -226,7 +228,7 @@ class LobbyController extends AbstractController
 				throw new Error('The guest must have a name.');
 			}
 
-			$result->roomCode = $this->generateAvailabeRoomCode($model->roomCode);
+			$result->roomCode = $this->generateAvailabeRoomCode(strtoupper($model->roomCode ?? ''));
 			$newRoom = $this->roomRepository->createRoom($result->roomCode);
 			$firstRound = $this->roundRepository->ensureNextRound($result->roomCode);
 			$newGuest = $this->guestRepository->createHost($result->roomCode, $result->username, $result->userIcon);
@@ -269,7 +271,9 @@ class LobbyController extends AbstractController
 
 		while ($currentAttempt < 20)
 		{
-			if (!$this->roomRepository->exists($currentRoomCode))
+			$existingRoomCode = $this->roomRepository->getExistingRoomCode($currentRoomCode);
+
+			if ($existingRoomCode === null)
 			{
 				return $currentRoomCode;
 			}
