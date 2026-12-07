@@ -6,12 +6,12 @@
     <link rel="stylesheet" href="{{ asset('styles/components/ResultList.css') }}" />
 {% endblock %}
 
+{% block page_info_right %}
+	<span>Room: {{ roomCode }}</span>
+{% endblock %}
+
 {# The results of a session, showing all rounds and their estimations. #}
 {% block page_content %}
-	<div class="layout-results-info">
-		<span>Room: {{ roomCode }}</span>
-	</div>
-
 	<div class="layout-results">
 		<twig:ResultList id="result-list" roomCode="{{ roomCode }}" />
 	</div>

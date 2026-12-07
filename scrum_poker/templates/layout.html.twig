@@ -1,14 +1,22 @@
 {% extends 'base.html.twig' %}
 
 {% block stylesheets %}
-    <link rel="stylesheet" href="{{ asset('styles/layout.css') }}" />
+	<link rel="stylesheet" href="{{ asset('styles/layout.css') }}" />
 {% endblock %}
 
 {% block content %}
-    {# TODO: Some kind of padding to get content to the middle of the screen. #}
-    <div class="layout-container">
+	<div class="layout-container">
+		<div class="layout-info">
+			<div class="layout-info-left">
+				{% block page_info_left %}{% endblock %}
+			</div>
+			<div class="layout-info-right">
+				{% block page_info_right %}{% endblock %}
+			</div>
+		</div>
+
 		<main class="layout-content">
 			{% block page_content %}{% endblock %}
 		</div>
-    </div>
+	</div>
 {% endblock %}

@@ -9,13 +9,25 @@
     <link rel="stylesheet" href="{{ asset('styles/components/RoundList.css') }}" />
 {% endblock %}
 
+{% block page_info_right %}
+	<span>Room: {{ roomCode }}</span>
+{% endblock %}
+
 {# The main screen showing joined guests, current estimation state of the round, and further planned rounds.composer require --dev symfony/debug-bundle #}
 {% block page_content %}
-	<div class="layout-room-info">
-		<span>Room: {{ roomCode }}</span>
-	</div>
-
 	<div class="layout-room" data-controller="room">
+		<div class="layout-room-info">
+			<div class="layout-estimation-info">
+				<p>
+					In SCRUM Poker, each participant selects a card representing their estimate for the task at hand. Once everyone has made their selection, the cards are revealed simultaneously to facilitate discussion and consensus on the estimated effort required.
+				</p>
+
+				<div class="layout-timer">
+					<twig:Timer id="timer" roomCode="{{ roomCode }}" />
+				</div>
+			</div>
+		</div>
+
 		<div class="layout-guests">
 			<twig:Card>
 				<twig:Card:Header class="layout-guests-header">
@@ -28,16 +40,6 @@
 		</div>
 
 		<div class="layout-estimation">
-			<div class="layout-estimation-info">
-				<p>
-					In SCRUM Poker, each participant selects a card representing their estimate for the task at hand. Once everyone has made their selection, the cards are revealed simultaneously to facilitate discussion and consensus on the estimated effort required.
-				</p>
-
-				<div class="layout-timer">
-					<twig:Timer id="timer" roomCode="{{ roomCode }}" />
-				</div>
-			</div>
-
 			<twig:Card>
 				<twig:Card:Body class="layout-estimation-body">
 					<twig:EstimatePicker id="estimate-picker" roomCode="{{ roomCode }}" theme="{{ theme }}" />

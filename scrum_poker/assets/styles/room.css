@@ -1,26 +1,28 @@
+.layout-room {
+	width: 100%;
+	max-width:1400px;
+	height: 100%;
+	display: grid;
+	grid-template-columns: 1fr 3fr 1fr;
+	grid-template-rows: auto 1fr;
+	gap: 1rem;
+}
+
 .layout-room-info {
+	grid-column: 2;
+	grid-row: 1;
+}
+
+.layout-guests {
+	grid-column: 1;
+	grid-row: 2;
 	display: flex;
 	justify-content: flex-end;
 }
 
-.layout-room {
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-}
-
-.layout-guests {
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	min-width: 200px;
-}
-
 .layout-guests-header {
 	display: flex;
-	flex-direction: row;
 	justify-content: space-between;
-	align-items: center;
 }
 
 .card-body.layout-guests-body {
@@ -32,39 +34,35 @@
 	flex-direction: row;
 	justify-content: space-between;
 	align-items: center;
-    min-width: 0;
+	min-width: 0;
 	padding: 0px 0px 8px 8px;
-    width: 100%;
-    box-sizing: border-box;
+	width: 100%;
+	box-sizing: border-box;
 }
 
 .layout-estimation-info p {
-    flex: 1 1 0;
-    overflow-wrap: anywhere;
+	flex: 1 1 0;
+	overflow-wrap: anywhere;
 	max-width: 700px;
 	margin: 0px 8px 0px 0px;
 }
 
 .layout-timer {
 	display: flex;
-    align-items: center;
+	align-items: center;
 }
 
 .layout-estimation {
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-    align-self: center;
-    width: fit-content;
-	margin: 0px 16px 0px 16px;
+	grid-column: 2;
+	grid-row: 2;
+	flex: 1;
+	min-height: 0;
 }
 
 .layout-estimation-body {
-	width: fit-content;
-	height: fit-content;
-    flex: 0 0 auto;
-	min-width: 400px;
-	min-height: 400px;
+	width: 100%;
+	height: 100%;
+	flex: 1;
 	padding: 16px;
 }
 
@@ -72,13 +70,14 @@
 	display: flex;
 	flex-direction: row;
 	justify-content: flex-end;
+	flex-shrink: 0;
 }
 
 .layout-rounds {
+	grid-column: 3;
+	grid-row: 2;
 	display: flex;
-	flex-direction: column;
 	justify-content: space-between;
-	min-width: 200px;
 }
 
 .layout-rounds-header {
@@ -95,7 +94,7 @@
 .layout-rounds-footer {
 	display: flex;
 	justify-content: flex-end;
-    gap: 8px;
+	gap: 8px;
 }
 
 .round-names.form-control {

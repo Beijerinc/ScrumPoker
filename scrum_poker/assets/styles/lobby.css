@@ -1,12 +1,12 @@
 .layout-lobby {
-    display: grid;
-    align-items: center;
-    align-content: center;
-    gap: 8px;
+	display: grid;
+	align-items: center;
+	align-content: center;
+	gap: 8px;
 }
 
 .layout-lobby button {
-    justify-self: end;
+	justify-self: end;
 }
 
 .gc-1 { grid-column: 1; }
